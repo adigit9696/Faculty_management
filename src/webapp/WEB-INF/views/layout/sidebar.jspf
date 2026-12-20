@@ -1,0 +1,97 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fwms" tagdir="/WEB-INF/tags" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+
+<%-- Desktop Fixed Sidebar --%>
+<aside class="fwms-sidebar d-none d-lg-flex no-print" aria-label="Primary Sidebar Navigation">
+    <div>
+        <a href="${ctx}/" class="fwms-brand">
+            <span class="fwms-brand-mark">
+                <fwms:icon name="crest" size="20" />
+            </span>
+            <span>
+                <div class="fwms-brand-title">Faculty Workload</div>
+                <div class="fwms-brand-sub">Admin Console</div>
+            </span>
+        </a>
+
+        <nav class="fwms-nav" aria-label="Primary Navigation">
+            <a href="${ctx}/dashboard" class="fwms-nav-link ${activeNav == 'dashboard' ? 'active' : ''}"
+               <c:if test="${activeNav == 'dashboard'}">aria-current="page"</c:if>>
+                <fwms:icon name="dashboard" size="18" />
+                <span>Dashboard</span>
+            </a>
+            <a href="${ctx}/departments" class="fwms-nav-link ${activeNav == 'departments' ? 'active' : ''}"
+               <c:if test="${activeNav == 'departments'}">aria-current="page"</c:if>>
+                <fwms:icon name="building" size="18" />
+                <span>Departments</span>
+            </a>
+            <a href="${ctx}/faculty" class="fwms-nav-link ${activeNav == 'faculty' ? 'active' : ''}"
+               <c:if test="${activeNav == 'faculty'}">aria-current="page"</c:if>>
+                <fwms:icon name="users" size="18" />
+                <span>Faculty</span>
+            </a>
+            <a href="${ctx}/subjects" class="fwms-nav-link ${activeNav == 'subjects' ? 'active' : ''}"
+               <c:if test="${activeNav == 'subjects'}">aria-current="page"</c:if>>
+                <fwms:icon name="book" size="18" />
+                <span>Subjects</span>
+            </a>
+            <a href="${ctx}/allocations/assign" class="fwms-nav-link ${activeNav == 'allocations' ? 'active' : ''}"
+               <c:if test="${activeNav == 'allocations'}">aria-current="page"</c:if>>
+                <fwms:icon name="git-branch" size="18" />
+                <span>Assign Subjects</span>
+            </a>
+            <a href="${ctx}/reports/faculty" class="fwms-nav-link ${activeNav == 'reports' ? 'active' : ''}"
+               <c:if test="${activeNav == 'reports'}">aria-current="page"</c:if>>
+                <fwms:icon name="bar-chart" size="18" />
+                <span>Reports</span>
+            </a>
+        </nav>
+    </div>
+</aside>
+
+<%-- Mobile Offcanvas Drawer Navigation --%>
+<div class="offcanvas offcanvas-start fwms-offcanvas-sidebar d-lg-none no-print" tabindex="-1"
+     id="fwmsMobileDrawer" aria-labelledby="fwmsMobileDrawerLabel">
+    <div class="offcanvas-header border-bottom" style="border-color: var(--color-sidebar-border) !important;">
+        <div class="d-flex align-items-center gap-2" id="fwmsMobileDrawerLabel">
+            <span class="fwms-brand-mark">
+                <fwms:icon name="crest" size="18" />
+            </span>
+            <div>
+                <div class="fwms-brand-title">Faculty Workload</div>
+                <div class="fwms-brand-sub">Admin Console</div>
+            </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close navigation menu"></button>
+    </div>
+    <div class="offcanvas-body">
+        <nav class="fwms-nav" aria-label="Mobile Navigation">
+            <a href="${ctx}/dashboard" class="fwms-nav-link ${activeNav == 'dashboard' ? 'active' : ''}">
+                <fwms:icon name="dashboard" size="18" />
+                <span>Dashboard</span>
+            </a>
+            <a href="${ctx}/departments" class="fwms-nav-link ${activeNav == 'departments' ? 'active' : ''}">
+                <fwms:icon name="building" size="18" />
+                <span>Departments</span>
+            </a>
+            <a href="${ctx}/faculty" class="fwms-nav-link ${activeNav == 'faculty' ? 'active' : ''}">
+                <fwms:icon name="users" size="18" />
+                <span>Faculty</span>
+            </a>
+            <a href="${ctx}/subjects" class="fwms-nav-link ${activeNav == 'subjects' ? 'active' : ''}">
+                <fwms:icon name="book" size="18" />
+                <span>Subjects</span>
+            </a>
+            <a href="${ctx}/allocations/assign" class="fwms-nav-link ${activeNav == 'allocations' ? 'active' : ''}">
+                <fwms:icon name="git-branch" size="18" />
+                <span>Assign Subjects</span>
+            </a>
+            <a href="${ctx}/reports/faculty" class="fwms-nav-link ${activeNav == 'reports' ? 'active' : ''}">
+                <fwms:icon name="bar-chart" size="18" />
+                <span>Reports</span>
+            </a>
+        </nav>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fwms" tagdir="/WEB-INF/tags" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+        </main>
+    </div>
+</div>
+<fwms:confirmModal />
+<fwms:toast />
+<script src="${ctx}/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<c:if test="${loadChartJs}">
+    <script src="${ctx}/assets/vendor/chartjs/chart.umd.min.js"></script>
+</c:if>
+<script src="${ctx}/assets/js/app.js"></script>
+</body>
+</html>

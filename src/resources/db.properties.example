@@ -1,0 +1,12 @@
+# Copy this file to db.properties and fill in your local MySQL 8 credentials
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/faculty_workload?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+db.username=fwms_user
+db.password=CHANGE_ME
+
+hikari.poolName=FwmsHikariPool
+hikari.maximumPoolSize=10
+hikari.minimumIdle=2
+hikari.idleTimeout=300000
+hikari.connectionTimeout=20000
+hikari.maxLifetime=1800000

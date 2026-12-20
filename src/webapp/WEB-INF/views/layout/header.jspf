@@ -1,0 +1,32 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fwms" tagdir="/WEB-INF/tags" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><c:out value="${empty pageTitle ? 'Faculty Workload Management System' : pageTitle.concat(' — FWMS')}" /></title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('fwms-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = (saved === 'dark' || saved === 'light') ? saved : (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-bs-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="${ctx}/assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="${ctx}/assets/css/theme.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="fwms-app">
+    <%@ include file="sidebar.jspf" %>
+    <div class="fwms-main-wrapper">
+        <%@ include file="topbar.jspf" %>
+        <main id="main-content" class="fwms-main" tabindex="-1">
