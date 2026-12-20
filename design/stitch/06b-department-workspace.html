@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Department Workspace — CSE | Faculty Workload Management System</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#b4c5ff",
+            "outline": "#74777f",
+            "on-background": "#191c1e",
+            "on-secondary-container": "#fefcff",
+            "on-secondary-fixed-variant": "#003ea8",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#55b66c",
+            "error-container": "#ffdad6",
+            "surface-dim": "#d8dadc",
+            "inverse-on-surface": "#eff1f3",
+            "secondary-fixed": "#dbe1ff",
+            "on-error-container": "#93000a",
+            "outline-variant": "#c4c6cf",
+            "tertiary-container": "#00431b",
+            "tertiary": "#002b0f",
+            "surface-tint": "#455f87",
+            "surface-bright": "#f7f9fb",
+            "primary": "#022448",
+            "surface-container-low": "#f2f4f6",
+            "tertiary-fixed-dim": "#79db8d",
+            "secondary": "#0051d5",
+            "inverse-surface": "#2d3133",
+            "secondary-container": "#316bf3",
+            "primary-fixed-dim": "#adc8f5",
+            "on-primary-fixed-variant": "#2d486d",
+            "on-primary-fixed": "#001c3b",
+            "on-tertiary-fixed": "#00210a",
+            "on-error": "#ffffff",
+            "surface-container-high": "#e6e8ea",
+            "background": "#f7f9fb",
+            "primary-container": "#1e3a5f",
+            "surface-variant": "#e0e3e5",
+            "surface-container": "#eceef0",
+            "on-tertiary-fixed-variant": "#005323",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#adc8f5",
+            "error": "#ba1a1a",
+            "on-surface": "#191c1e",
+            "surface-container-highest": "#e0e3e5",
+            "primary-fixed": "#d5e3ff",
+            "on-primary": "#ffffff",
+            "surface": "#f7f9fb",
+            "tertiary-fixed": "#95f8a7",
+            "on-primary-container": "#8aa4cf",
+            "on-surface-variant": "#43474e",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#00174b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface font-body antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Left Sidebar (SideNavBar) -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-primary dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-none z-30">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div>
+<!-- Sidebar Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<img alt="Institution Crest" class="w-5 h-5 object-contain" data-alt="Minimalist geometric university crest emblem in crisp white and cobalt blue on a deep navy background, Swiss modernist academic style, clean vector lines, flat lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjEHhwFuKjEPXlVFHEF2yB3TDAVLChMe_qsSUDm-0IO2GqoJnnzTJeLj62TdyA5YkHu9xhtbk5p_tIsD2Qpm5FP_c9uBMOgOSD139IZ1xBwNF4jVs0Xp_sWRzvRqgEeoWkh5hB1FvVCJgQwdj318Fkjq2wPk8fVldpf3mhB0wu9Qjsjz-pzwZDi5JCvoN0VgVD4IkGYhD71K7FIXUh2cXH933WQTd-v341i7R0WIlzgc4UmS7caWtTQLdAHEZqIA"/>
+</div>
+<div class="min-w-0">
+<div class="text-lg font-headline font-bold text-on-primary dark:text-inverse-on-surface leading-tight truncate">Faculty Workload</div>
+<div class="text-xs text-on-primary-container dark:text-on-surface-variant truncate">Admin Console</div>
+</div>
+</div>
+<!-- 6 Navigation Items -->
+<nav aria-label="Main Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm bg-primary-container text-on-primary dark:text-inverse-primary font-bold transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="domain" style="font-variation-settings: 'FILL' 1;">domain</span>
+<span>Departments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+<span>Faculty</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="menu_book">menu_book</span>
+<span>Subjects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="assignment_ind">assignment_ind</span>
+<span>Allocations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="bar_chart">bar_chart</span>
+<span>Workload Reports</span>
+</a>
+</nav>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Wrapper -->
+<div class="pl-64 min-h-screen flex flex-col">
+<!-- Top Navigation Bar (TopNavBar) -->
+<header class="sticky top-0 w-full h-14 bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-none z-20 flex items-center">
+<div class="flex justify-between items-center w-full px-8 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded bg-surface-container-low dark:bg-primary-container text-xs font-label font-semibold text-on-surface dark:text-inverse-on-surface border border-outline-variant dark:border-outline">
+            AY 2025-2026
+          </span>
+</div>
+<div class="flex items-center gap-4">
+<!-- Light/Dark Toggle -->
+<button aria-label="Toggle Light/Dark Theme" class="p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" id="theme-toggle" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="contrast">contrast</span>
+</button>
+<!-- Admin Profile & Logout -->
+<div class="flex items-center gap-3 pl-3 border-l border-outline-variant dark:border-outline">
+<img alt="Academic Dean" class="w-7 h-7 rounded-full object-cover border border-outline-variant" data-alt="Professional studio headshot portrait of an Academic Dean in formal navy blazer against a clean neutral light gray background, soft natural lighting, crisp Swiss editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAXiqTZcsxjdbMb5SHqpCRdY7CPmhX8E_LZL96Bw2e88vTsnZNSAA8fmOteM3K_wedL-zSyJMlNVJa9OS4r-SQBKZn3D8wP4cm7lCt5j5FUaxYKFgY1qFEUE3TuSfRC9VsSNIVi8IQfs9Tf1gOUjuolrbfkxh5h7SMtpkgTVAD6eX6QlPPjK5Hnc6ejD0MScGGG-4iarvBDIMUZEHIhbFADYHFsGW6POHbmJAVZwhpyL6fLmiTrE04k1f6vTw7-w"/>
+<span class="text-sm font-medium text-on-surface dark:text-inverse-on-surface">Academic Dean</span>
+<button aria-label="Logout" class="p-1.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant hover:text-error transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" title="Logout" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="logout">logout</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-8 py-10 space-y-10">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+<div class="space-y-2">
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-on-surface-variant dark:text-outline-variant">
+<a class="hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" href="#">Departments</a>
+<span>/</span>
+<span class="text-on-surface dark:text-inverse-on-surface font-label">CSE</span>
+</nav>
+<div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+<h1 class="text-2xl font-headline font-bold tracking-tight text-on-surface dark:text-inverse-on-surface">
+              Computer Science &amp; Engineering
+            </h1>
+<span class="text-sm text-on-surface-variant dark:text-outline-variant">
+              HOD: <span class="font-medium text-on-surface dark:text-inverse-on-surface">Dr. Arvind Kulkarni</span>
+</span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="px-4 py-2 rounded-lg text-sm font-medium bg-surface-container-lowest dark:bg-primary-container text-on-surface dark:text-inverse-on-surface border border-outline-variant dark:border-outline hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+            Assign Subjects
+          </button>
+<button class="px-4 py-2 rounded-lg text-sm font-medium bg-primary-container text-on-primary hover:bg-primary transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+            + New Teacher in CSE
+          </button>
+</div>
+</div>
+<!-- 1. Department Teachers (4) -->
+<section aria-labelledby="teachers-heading" class="bg-surface-container-lowest dark:bg-primary border border-outline-variant dark:border-outline rounded-xl overflow-hidden">
+<!-- Card Header & Inline Transfer Bar -->
+<div class="px-6 py-5 border-b border-outline-variant dark:border-outline flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<h2 class="text-base font-headline font-semibold text-on-surface dark:text-inverse-on-surface" id="teachers-heading">
+            Department Teachers <span class="font-label text-sm font-normal text-on-surface-variant dark:text-outline-variant ml-1">(4)</span>
+</h2>
+<form class="flex items-center gap-2.5">
+<select aria-label="Select teacher from another department" class="text-sm rounded-lg border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface px-3 py-1.5 pr-8 focus:ring-2 focus:ring-secondary focus:border-secondary focus:outline-none">
+<option value="">Select teacher from another dept...</option>
+<option value="emp-1091">Dr. Rajesh Verma (ECE)</option>
+<option value="emp-1142">Prof. Sneha Iyer (IT)</option>
+<option value="emp-1205">Dr. Vikramaditya Rao (Mathematics)</option>
+</select>
+<button class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-surface-container-low dark:bg-primary-container text-on-surface dark:text-inverse-on-surface border border-outline-variant dark:border-outline hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none whitespace-nowrap" type="button">
+              Assign to CSE
+            </button>
+</form>
+</div>
+<!-- Teachers Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant dark:border-outline bg-surface-container-low/60 dark:bg-primary-container/40 text-xs font-medium text-on-surface-variant dark:text-outline-variant">
+<th class="py-3 px-6" scope="col">Teacher</th>
+<th class="py-3 px-6" scope="col">Weekly Load</th>
+<th class="py-3 px-6" scope="col">Status</th>
+<th class="py-3 px-6 text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60 dark:divide-outline/60 text-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-primary-container/20 transition-colors">
+<td class="py-4 px-6">
+<div class="font-semibold text-on-surface dark:text-inverse-on-surface">Dr. Arvind Kulkarni</div>
+<div class="text-xs text-on-surface-variant dark:text-outline-variant mt-0.5">
+<span class="font-label">EMP-1042</span> · Professor &amp; HOD
+                  </div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-28">
+<div class="flex justify-between text-xs font-label tabular-nums mb-1">
+<span class="font-medium text-on-surface dark:text-inverse-on-surface">12 / 14 hrs</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high dark:bg-primary-container rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-fixed-variant dark:bg-tertiary-fixed-dim rounded-full" style="width: 86%"></div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-tertiary-fixed/50 text-on-tertiary-fixed-variant dark:bg-tertiary-container dark:text-tertiary-fixed-dim">
+                      Optimal
+                    </span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-fixed/40 text-on-tertiary-fixed-variant dark:bg-tertiary-container dark:text-tertiary-fixed-dim">
+                    Active
+                  </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1 rounded text-xs font-medium text-secondary dark:text-inverse-primary hover:bg-secondary-fixed/40 dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                      Assign Subjects
+                    </button>
+<button class="px-2.5 py-1 rounded text-xs font-medium text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                      Move Dept
+                    </button>
+<button aria-label="Edit Dr. Arvind Kulkarni" class="p-1.5 rounded text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-primary-container hover:text-on-surface transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-primary-container/20 transition-colors">
+<td class="py-4 px-6">
+<div class="font-semibold text-on-surface dark:text-inverse-on-surface">Dr. Ananya Sharma</div>
+<div class="text-xs text-on-surface-variant dark:text-outline-variant mt-0.5">
+<span class="font-label">EMP-1108</span> · Associate Professor
+                  </div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-28">
+<div class="flex justify-between text-xs font-label tabular-nums mb-1">
+<span class="font-medium text-on-surface dark:text-inverse-on-surface">14 / 14 hrs</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high dark:bg-primary-container rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-fixed-variant dark:bg-tertiary-fixed-dim rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-tertiary-fixed/50 text-on-tertiary-fixed-variant dark:bg-tertiary-container dark:text-tertiary-fixed-dim">
+                      Optimal
+                    </span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-fixed/40 text-on-tertiary-fixed-variant dark:bg-tertiary-container dark:text-tertiary-fixed-dim">
+                    Active
+                  </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1 rounded text-xs font-medium text-secondary dark:text-inverse-primary hover:bg-secondary-fixed/40 dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                      Assign Subjects
+                    </button>
+<button class="px-2.5 py-1 rounded text-xs font-medium text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                      Move Dept
+                    </button>
+<button aria-label="Edit Dr. Ananya Sharma" class="p-1.5 rounded text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-primary-container hover:text-on-surface transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-primary-container/20 transition-colors">
+<td class="py-4 px-6">
+<div class="font-semibold text-on-surface dark:text-inverse-on-surface">Dr. Meera Krishnan</div>
+<div class="text-xs text-on-surface-variant dark:text-outline-variant mt-0.5">
+<span class="font-label">EMP-1184</span> · Assistant Professor
+                  </div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-28">
+<div class="flex justify-between text-xs font-label tabular-nums mb-1">
+<span class="font-medium text-error dark:text-error-container">16 / 14 hrs</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high dark:bg-primary-container rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-error-container text-on-error-container">
+                      Overloaded
+                    </span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-fixed/40 text-on-tertiary-fixed-variant dark:bg-tertiary-container dark:text-tertiary-fixed-dim">
+                    Active
+                  </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1 rounded text-xs font-medium text-secondary dark:text-inverse-primary hover:bg-secondary-fixed/40 dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                      Assign Subjects
+                    </button>
+<button class="px-2.5 py-1 rounded text-xs font-medium text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                      Move Dept
+                    </button>
+<button aria-label="Edit Dr. Meera Krishnan" class="p-1.5 rounded text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-primary-container hover:text-on-surface transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-primary-container/20 transition-colors">
+<td class="py-4 px-6">
+<div class="font-semibold text-on-surface dark:text-inverse-on-surface">Prof. Priya Nair</div>
+<div class="text-xs text-on-surface-variant dark:text-outline-variant mt-0.5">
+<span class="font-label">EMP-1256</span> · Assistant Professor
+                  </div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-28">
+<div class="flex justify-between text-xs font-label tabular-nums mb-1">
+<span class="font-medium text-on-surface dark:text-inverse-on-surface">11 / 14 hrs</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high dark:bg-primary-container rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-fixed-variant dark:bg-tertiary-fixed-dim rounded-full" style="width: 79%"></div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-tertiary-fixed/50 text-on-tertiary-fixed-variant dark:bg-tertiary-container dark:text-tertiary-fixed-dim">
+                      Optimal
+                    </span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-fixed/40 text-on-tertiary-fixed-variant dark:bg-tertiary-container dark:text-tertiary-fixed-dim">
+                    Active
+                  </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1 rounded text-xs font-medium text-secondary dark:text-inverse-primary hover:bg-secondary-fixed/40 dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                      Assign Subjects
+                    </button>
+<button class="px-2.5 py-1 rounded text-xs font-medium text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                      Move Dept
+                    </button>
+<button aria-label="Edit Prof. Priya Nair" class="p-1.5 rounded text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-primary-container hover:text-on-surface transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- 2. Department Subjects (9) -->
+<section aria-labelledby="subjects-heading" class="bg-surface-container-lowest dark:bg-primary border border-outline-variant dark:border-outline rounded-xl overflow-hidden">
+<div class="px-6 py-5 border-b border-outline-variant dark:border-outline flex items-center justify-between">
+<h2 class="text-base font-headline font-semibold text-on-surface dark:text-inverse-on-surface" id="subjects-heading">
+            Department Subjects <span class="font-label text-sm font-normal text-on-surface-variant dark:text-outline-variant ml-1">(9)</span>
+</h2>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant dark:border-outline bg-surface-container-low/60 dark:bg-primary-container/40 text-xs font-medium text-on-surface-variant dark:text-outline-variant">
+<th class="py-3 px-6" scope="col">Code</th>
+<th class="py-3 px-6" scope="col">Name</th>
+<th class="py-3 px-6" scope="col">Hours (L-T-P / Total)</th>
+<th class="py-3 px-6" scope="col">Assigned Holders</th>
+<th class="py-3 px-6 text-right" scope="col">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60 dark:divide-outline/60 text-sm">
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-primary-container/20 transition-colors">
+<td class="py-3.5 px-6 font-label font-medium text-on-surface dark:text-inverse-on-surface">CS301</td>
+<td class="py-3.5 px-6 font-medium text-on-surface dark:text-inverse-on-surface">Data Structures &amp; Algorithms</td>
+<td class="py-3.5 px-6 font-label text-xs text-on-surface-variant dark:text-outline-variant tabular-nums">3-1-2 / 6 hrs</td>
+<td class="py-3.5 px-6 text-on-surface-variant dark:text-outline-variant">Dr. Ananya Sharma</td>
+<td class="py-3.5 px-6 text-right">
+<button class="px-3 py-1 rounded text-xs font-medium text-secondary dark:text-inverse-primary border border-outline-variant dark:border-outline hover:bg-secondary-fixed/30 dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                    Assign
+                  </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-primary-container/20 transition-colors">
+<td class="py-3.5 px-6 font-label font-medium text-on-surface dark:text-inverse-on-surface">CS302</td>
+<td class="py-3.5 px-6 font-medium text-on-surface dark:text-inverse-on-surface">Discrete Mathematics</td>
+<td class="py-3.5 px-6 font-label text-xs text-on-surface-variant dark:text-outline-variant tabular-nums">3-1-0 / 4 hrs</td>
+<td class="py-3.5 px-6 text-on-surface-variant dark:text-outline-variant">Prof. Priya Nair</td>
+<td class="py-3.5 px-6 text-right">
+<button class="px-3 py-1 rounded text-xs font-medium text-secondary dark:text-inverse-primary border border-outline-variant dark:border-outline hover:bg-secondary-fixed/30 dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                    Assign
+                  </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-primary-container/20 transition-colors">
+<td class="py-3.5 px-6 font-label font-medium text-on-surface dark:text-inverse-on-surface">CS401</td>
+<td class="py-3.5 px-6 font-medium text-on-surface dark:text-inverse-on-surface">Operating Systems</td>
+<td class="py-3.5 px-6 font-label text-xs text-on-surface-variant dark:text-outline-variant tabular-nums">3-0-2 / 5 hrs</td>
+<td class="py-3.5 px-6 text-on-surface-variant dark:text-outline-variant">Dr. Arvind Kulkarni</td>
+<td class="py-3.5 px-6 text-right">
+<button class="px-3 py-1 rounded text-xs font-medium text-secondary dark:text-inverse-primary border border-outline-variant dark:border-outline hover:bg-secondary-fixed/30 dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                    Assign
+                  </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-primary-container/20 transition-colors">
+<td class="py-3.5 px-6 font-label font-medium text-on-surface dark:text-inverse-on-surface">CS402</td>
+<td class="py-3.5 px-6 font-medium text-on-surface dark:text-inverse-on-surface">Database Management Systems</td>
+<td class="py-3.5 px-6 font-label text-xs text-on-surface-variant dark:text-outline-variant tabular-nums">3-0-2 / 5 hrs</td>
+<td class="py-3.5 px-6 text-on-surface-variant dark:text-outline-variant">Dr. Meera Krishnan</td>
+<td class="py-3.5 px-6 text-right">
+<button class="px-3 py-1 rounded text-xs font-medium text-secondary dark:text-inverse-primary border border-outline-variant dark:border-outline hover:bg-secondary-fixed/30 dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                    Assign
+                  </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-primary-container/20 transition-colors">
+<td class="py-3.5 px-6 font-label font-medium text-on-surface dark:text-inverse-on-surface">CS501</td>
+<td class="py-3.5 px-6 font-medium text-on-surface dark:text-inverse-on-surface">Computer Networks</td>
+<td class="py-3.5 px-6 font-label text-xs text-on-surface-variant dark:text-outline-variant tabular-nums">3-1-2 / 6 hrs</td>
+<td class="py-3.5 px-6 text-on-surface-variant dark:text-outline-variant">Dr. Meera Krishnan, Prof. Priya Nair</td>
+<td class="py-3.5 px-6 text-right">
+<button class="px-3 py-1 rounded text-xs font-medium text-secondary dark:text-inverse-primary border border-outline-variant dark:border-outline hover:bg-secondary-fixed/30 dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                    Assign
+                  </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-primary-container/20 transition-colors">
+<td class="py-3.5 px-6 font-label font-medium text-on-surface dark:text-inverse-on-surface">CS601</td>
+<td class="py-3.5 px-6 font-medium text-on-surface dark:text-inverse-on-surface">Compiler Design</td>
+<td class="py-3.5 px-6 font-label text-xs text-on-surface-variant dark:text-outline-variant tabular-nums">3-1-0 / 4 hrs</td>
+<td class="py-3.5 px-6 text-on-surface-variant dark:text-outline-variant">Dr. Arvind Kulkarni</td>
+<td class="py-3.5 px-6 text-right">
+<button class="px-3 py-1 rounded text-xs font-medium text-secondary dark:text-inverse-primary border border-outline-variant dark:border-outline hover:bg-secondary-fixed/30 dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                    Assign
+                  </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-primary-container/20 transition-colors">
+<td class="py-3.5 px-6 font-label font-medium text-on-surface dark:text-inverse-on-surface">CS701</td>
+<td class="py-3.5 px-6 font-medium text-on-surface dark:text-inverse-on-surface">Machine Learning</td>
+<td class="py-3.5 px-6 font-label text-xs text-on-surface-variant dark:text-outline-variant tabular-nums">3-0-2 / 5 hrs</td>
+<td class="py-3.5 px-6 text-on-surface-variant dark:text-outline-variant">Dr. Ananya Sharma</td>
+<td class="py-3.5 px-6 text-right">
+<button class="px-3 py-1 rounded text-xs font-medium text-secondary dark:text-inverse-primary border border-outline-variant dark:border-outline hover:bg-secondary-fixed/30 dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                    Assign
+                  </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-primary-container/20 transition-colors">
+<td class="py-3.5 px-6 font-label font-medium text-on-surface dark:text-inverse-on-surface">CS702</td>
+<td class="py-3.5 px-6 font-medium text-on-surface dark:text-inverse-on-surface">Distributed Systems</td>
+<td class="py-3.5 px-6 font-label text-xs text-on-surface-variant dark:text-outline-variant tabular-nums">3-0-0 / 3 hrs</td>
+<td class="py-3.5 px-6 text-on-surface-variant dark:text-outline-variant">Dr. Arvind Kulkarni</td>
+<td class="py-3.5 px-6 text-right">
+<button class="px-3 py-1 rounded text-xs font-medium text-secondary dark:text-inverse-primary border border-outline-variant dark:border-outline hover:bg-secondary-fixed/30 dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                    Assign
+                  </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-primary-container/20 transition-colors">
+<td class="py-3.5 px-6 font-label font-medium text-on-surface dark:text-inverse-on-surface">CS801</td>
+<td class="py-3.5 px-6 font-medium text-on-surface dark:text-inverse-on-surface">Cloud Computing &amp; Security</td>
+<td class="py-3.5 px-6 font-label text-xs text-on-surface-variant dark:text-outline-variant tabular-nums">3-0-2 / 5 hrs</td>
+<td class="py-3.5 px-6 text-on-surface-variant dark:text-outline-variant italic">Unassigned</td>
+<td class="py-3.5 px-6 text-right">
+<button class="px-3 py-1 rounded text-xs font-medium text-secondary dark:text-inverse-primary border border-outline-variant dark:border-outline hover:bg-secondary-fixed/30 dark:hover:bg-primary-container transition-colors focus:ring-2 focus:ring-secondary focus:outline-none" type="button">
+                    Assign
+                  </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      if (htmlEl.classList.contains('dark')) {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+      } else {
+        htmlEl.classList.remove('light');
+        htmlEl.classList.add('dark');
+      }
+    });
+  </script>
+</body></html>

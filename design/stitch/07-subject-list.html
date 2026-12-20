@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course &amp; Subject Catalog — Faculty Workload Management System</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#e6e8ea",
+            "outline": "#74777f",
+            "on-primary-fixed": "#001c3b",
+            "tertiary-fixed-dim": "#79db8d",
+            "on-background": "#191c1e",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#455f87",
+            "on-secondary-fixed": "#00174b",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#adc8f5",
+            "primary": "#022448",
+            "outline-variant": "#c4c6cf",
+            "surface-container": "#eceef0",
+            "on-error-container": "#93000a",
+            "tertiary": "#002b0f",
+            "primary-container": "#1e3a5f",
+            "inverse-on-surface": "#eff1f3",
+            "surface-dim": "#d8dadc",
+            "surface-bright": "#f7f9fb",
+            "surface": "#f7f9fb",
+            "on-tertiary-fixed": "#00210a",
+            "inverse-surface": "#2d3133",
+            "secondary-fixed-dim": "#b4c5ff",
+            "secondary-fixed": "#dbe1ff",
+            "surface-container-low": "#f2f4f6",
+            "on-primary-fixed-variant": "#2d486d",
+            "error-container": "#ffdad6",
+            "on-primary-container": "#8aa4cf",
+            "surface-container-highest": "#e0e3e5",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#adc8f5",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#005323",
+            "secondary-container": "#316bf3",
+            "on-error": "#ffffff",
+            "background": "#f7f9fb",
+            "on-surface-variant": "#43474e",
+            "primary-fixed": "#d5e3ff",
+            "on-surface": "#191c1e",
+            "tertiary-container": "#00431b",
+            "on-secondary-fixed-variant": "#003ea8",
+            "tertiary-fixed": "#95f8a7",
+            "surface-variant": "#e0e3e5",
+            "on-tertiary-container": "#55b66c",
+            "secondary": "#0051d5",
+            "on-secondary-container": "#fefcff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body": ["Plus Jakarta Sans"],
+            "label": ["JetBrains Mono"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed dark:bg-inverse-surface dark:text-inverse-on-surface">
+<!-- Persistent SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-primary dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-none z-30 hidden lg:block">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<img alt="Institution Crest" class="w-9 h-9 rounded-lg object-cover border border-primary-container" data-alt="Minimalist institutional academic crest icon in crisp white and silver geometric lines on a deep navy background, representing university governance and Swiss academic precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9LMBtirAL2cWsbV4godZperHz1gs8YEF9x9m5c31yOicrLpOJdiB5Q3vqtmJX_jSw5FeNb9Gd2q-LuU7cdXXwC3RNNlAmzwJTkUGwGiiY39GSKuqHiihFZuLGYQu5BqW-c4rAeX9MS4PEZixkILJ72309G5c_esqfbV_KSZCnsYIwPMK2OQwe-x2SOZB7DJGP-wUoXEFitVxFNG192GQdqMTm3bogiTdl4SX_XQZc_jS3KojyZvtMyVw1CgxHPw"/>
+<div>
+<div class="text-lg font-headline font-bold text-on-primary dark:text-inverse-on-surface leading-tight tracking-tight">Faculty Workload</div>
+<div class="text-xs text-on-primary-container font-medium">Admin Console</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Sidebar Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span>Departments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span>Faculty</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm bg-primary-container text-on-primary dark:text-inverse-primary font-bold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Subjects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment_ind</span>
+<span>Allocations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Workload Reports</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Institutional Status -->
+<div class="px-3 py-3 rounded-lg bg-primary-container/60 border border-on-primary-container/20">
+<div class="text-xs font-medium text-on-primary-container">System Status</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="text-xs font-label text-on-primary">Term Sync Active</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="lg:pl-64 min-h-screen flex flex-col">
+<!-- Sticky TopNavBar -->
+<header class="sticky top-0 w-full bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-none z-20 h-[60px] flex items-center">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary-fixed text-on-secondary-fixed-variant text-base font-label font-semibold">
+            AY 2025-2026
+          </span>
+<span class="hidden sm:inline-block text-xs text-on-surface-variant dark:text-surface-variant font-medium">
+            Odd &amp; Even Semester Catalog
+          </span>
+</div>
+<div class="flex items-center gap-3">
+<!-- Light/Dark Theme Toggle -->
+<button aria-label="Toggle Light/Dark Theme" class="p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" id="themeToggle" type="button">
+<span class="material-symbols-outlined text-[20px]">contrast</span>
+</button>
+<div class="h-5 w-px bg-outline-variant dark:bg-outline"></div>
+<!-- Admin Profile Chip -->
+<div class="flex items-center gap-2.5 pl-1">
+<img alt="Academic Dean" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Professional headshot portrait of an Academic Dean in formal dark navy attire against a clean neutral studio background, natural soft lighting, Swiss modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwprqNtK0vqzYHeaVZ5R4nGwQsli6rKbWCbDcCaNscfmMIDfzG52mrkQFjLpnGxX7nKs9f1FNeJcT_lbaYPBIT1Us9mp3cDvugY5gKsGBel19cwCvFEDp7h9ehKb2GebuSSXmPJO_a3jTQdPO8WnBqRKl8dnAt4iZXPYG0QoS-JMyl8r1v3C2kVMpygc_UPKlaUJWGw4lQivUvo8QegcWDfpgKuihLzHFQOt11UEIsn23zbeSMrsam5kgC0csIQQ"/>
+<div class="hidden sm:block text-left">
+<div class="text-xs font-semibold text-on-surface dark:text-inverse-on-surface leading-none">Dr. E. Vance</div>
+<div class="text-[11px] text-on-surface-variant dark:text-surface-variant mt-0.5">Academic Dean</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-6 py-6 space-y-6">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-on-surface-variant dark:text-surface-variant">
+<a class="hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Home</a>
+<span class="text-outline-variant">/</span>
+<span class="font-semibold text-on-surface dark:text-inverse-on-surface">Subjects</span>
+</nav>
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-2xl font-headline font-bold text-on-surface dark:text-inverse-on-surface tracking-tight">
+            Course &amp; Subject Catalog
+          </h1>
+<p class="text-sm text-on-surface-variant dark:text-surface-variant mt-1">
+            Manage academic courses, L-T-P weekly hour credits, and allocation readiness.
+          </p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary text-sm font-semibold hover:bg-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary shrink-0" id="openAddModalBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+ Add Subject</span>
+</button>
+</div>
+<!-- Filter Toolbar Card -->
+<section class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-xl p-4">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+<!-- Search Input -->
+<div class="md:col-span-4 relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-3 py-2 text-sm rounded-md border border-outline-variant dark:border-outline bg-surface dark:bg-surface-variant/10 text-on-surface dark:text-inverse-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary" id="searchInput" placeholder="Search by subject code or name..." type="text"/>
+</div>
+<!-- Department Dropdown -->
+<div class="md:col-span-3">
+<select aria-label="Filter by Department" class="w-full py-2 px-3 text-sm rounded-md border border-outline-variant dark:border-outline bg-surface dark:bg-surface-variant/10 text-on-surface dark:text-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-secondary" id="deptFilter">
+<option value="">All Departments</option>
+<option value="CSE">Computer Science (CSE)</option>
+<option value="ME">Mechanical Engg (ME)</option>
+<option value="ECE">Electronics (ECE)</option>
+<option value="MATH">Mathematics (MATH)</option>
+</select>
+</div>
+<!-- Semester Dropdown -->
+<div class="md:col-span-2">
+<select aria-label="Filter by Semester" class="w-full py-2 px-3 text-sm rounded-md border border-outline-variant dark:border-outline bg-surface dark:bg-surface-variant/10 text-on-surface dark:text-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-secondary" id="semFilter">
+<option value="">All Semesters</option>
+<option value="Sem 1">Sem 1</option>
+<option value="Sem 2">Sem 2</option>
+<option value="Sem 3">Sem 3</option>
+<option value="Sem 4">Sem 4</option>
+<option value="Sem 5">Sem 5</option>
+<option value="Sem 6">Sem 6</option>
+<option value="Sem 7">Sem 7</option>
+<option value="Sem 8">Sem 8</option>
+</select>
+</div>
+<!-- Type Dropdown -->
+<div class="md:col-span-2">
+<select aria-label="Filter by Course Type" class="w-full py-2 px-3 text-sm rounded-md border border-outline-variant dark:border-outline bg-surface dark:bg-surface-variant/10 text-on-surface dark:text-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-secondary" id="typeFilter">
+<option value="">All Types</option>
+<option value="THEORY">THEORY</option>
+<option value="LAB">LAB</option>
+<option value="ELECTIVE">ELECTIVE</option>
+<option value="PROJECT">PROJECT</option>
+</select>
+</div>
+<!-- Reset Button -->
+<div class="md:col-span-1 flex justify-end">
+<button class="w-full md:w-auto px-3 py-2 text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" id="resetFiltersBtn" type="button">
+              Reset
+            </button>
+</div>
+</div>
+</section>
+<!-- Data Table Card -->
+<section class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse" id="subjectsTable">
+<thead>
+<tr class="bg-surface-container-low dark:bg-surface-variant/20 border-b border-outline-variant dark:border-outline text-xs font-semibold text-on-surface-variant dark:text-surface-variant uppercase tracking-wider">
+<th class="px-5 py-3.5 cursor-pointer select-none hover:text-on-surface" data-sort="code">
+<div class="flex items-center gap-1">
+<span>Subject Code</span>
+<span class="material-symbols-outlined text-[16px]">unfold_more</span>
+</div>
+</th>
+<th class="px-5 py-3.5 cursor-pointer select-none hover:text-on-surface" data-sort="name">
+<div class="flex items-center gap-1">
+<span>Subject Name</span>
+<span class="material-symbols-outlined text-[16px]">unfold_more</span>
+</div>
+</th>
+<th class="px-5 py-3.5">Department</th>
+<th class="px-5 py-3.5 cursor-pointer select-none hover:text-on-surface" data-sort="sem">
+<div class="flex items-center gap-1">
+<span>Semester</span>
+<span class="material-symbols-outlined text-[16px]">unfold_more</span>
+</div>
+</th>
+<th class="px-5 py-3.5">Type</th>
+<th class="px-5 py-3.5">L-T-P Breakdown</th>
+<th class="px-5 py-3.5 cursor-pointer select-none hover:text-on-surface" data-sort="hours">
+<div class="flex items-center gap-1">
+<span>Total Weekly Hrs</span>
+<span class="material-symbols-outlined text-[16px]">unfold_more</span>
+</div>
+</th>
+<th class="px-5 py-3.5">Allocation Status</th>
+<th class="px-5 py-3.5 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60 dark:divide-outline text-sm" id="tableBody">
+<!-- Rows populated by JS -->
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-5 py-4 border-t border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface">
+<div class="text-xs text-on-surface-variant dark:text-surface-variant font-medium" id="paginationInfo">
+            Showing 1-10 of 25 subjects
+          </div>
+<div aria-label="Pagination" class="flex items-center gap-1.5" role="navigation">
+<button class="px-3 py-1.5 text-xs font-medium rounded-lg border border-outline-variant dark:border-outline text-on-surface-variant hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" type="button">
+              Previous
+            </button>
+<button aria-current="page" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-primary-container text-on-primary focus:outline-none focus:ring-2 focus:ring-secondary" type="button">
+              1
+            </button>
+<button class="px-3 py-1.5 text-xs font-medium rounded-lg border border-outline-variant dark:border-outline text-on-surface-variant hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" type="button">
+              2
+            </button>
+<button class="px-3 py-1.5 text-xs font-medium rounded-lg border border-outline-variant dark:border-outline text-on-surface-variant hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" type="button">
+              3
+            </button>
+<button class="px-3 py-1.5 text-xs font-medium rounded-lg border border-outline-variant dark:border-outline text-on-surface-variant hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" type="button">
+              Next
+            </button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Add Subject Modal -->
+<div aria-labelledby="addModalTitle" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-[1px] p-4" id="addSubjectModal" role="dialog">
+<div class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-xl w-full max-w-lg p-6 space-y-5">
+<div class="flex items-center justify-between border-b border-outline-variant pb-3">
+<h2 class="text-lg font-headline font-bold text-on-surface dark:text-inverse-on-surface" id="addModalTitle">Add New Subject</h2>
+<button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container" id="closeAddModalBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="space-y-4" id="addSubjectForm">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant mb-1">Subject Code</label>
+<input class="w-full px-3 py-2 text-sm font-label rounded-md border border-outline-variant bg-surface focus:outline-none focus:ring-2 focus:ring-secondary" placeholder="e.g. CS405" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant mb-1">Department</label>
+<select class="w-full px-3 py-2 text-sm rounded-md border border-outline-variant bg-surface focus:outline-none focus:ring-2 focus:ring-secondary">
+<option value="CSE">CSE</option>
+<option value="ME">ME</option>
+<option value="ECE">ECE</option>
+<option value="MATH">MATH</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant mb-1">Subject Name</label>
+<input class="w-full px-3 py-2 text-sm rounded-md border border-outline-variant bg-surface focus:outline-none focus:ring-2 focus:ring-secondary" placeholder="e.g. Distributed Systems" required="" type="text"/>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant mb-1">Semester</label>
+<select class="w-full px-3 py-2 text-sm rounded-md border border-outline-variant bg-surface focus:outline-none focus:ring-2 focus:ring-secondary">
+<option>Sem 1</option><option>Sem 2</option><option>Sem 3</option><option>Sem 4</option>
+<option>Sem 5</option><option>Sem 6</option><option>Sem 7</option><option>Sem 8</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant mb-1">Course Type</label>
+<select class="w-full px-3 py-2 text-sm rounded-md border border-outline-variant bg-surface focus:outline-none focus:ring-2 focus:ring-secondary">
+<option>THEORY</option><option>LAB</option><option>ELECTIVE</option><option>PROJECT</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant mb-1">L-T-P</label>
+<input class="w-full px-3 py-2 text-sm font-label rounded-md border border-outline-variant bg-surface focus:outline-none focus:ring-2 focus:ring-secondary" type="text" value="3-1-0"/>
+</div>
+</div>
+<div class="flex justify-end gap-3 pt-3 border-t border-outline-variant">
+<button class="px-4 py-2 text-sm font-medium rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container" id="cancelAddModalBtn" type="button">Cancel</button>
+<button class="px-4 py-2 text-sm font-semibold rounded-lg bg-primary-container text-on-primary hover:bg-primary" type="submit">Save Subject</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Delete Confirmation Modal -->
+<div aria-labelledby="deleteModalTitle" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-[1px] p-4" id="deleteModal" role="dialog">
+<div class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-xl w-full max-w-md p-6 space-y-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error text-[24px]">warning</span>
+<div>
+<h2 class="text-base font-headline font-bold text-on-surface dark:text-inverse-on-surface" id="deleteModalTitle">Confirm Subject Deletion</h2>
+<p class="text-sm text-on-surface-variant mt-1">Are you sure you want to remove <span class="font-label font-semibold text-on-surface" id="deleteTargetCode"></span> from the catalog? This action cannot be undone.</p>
+</div>
+</div>
+<div class="flex justify-end gap-3 pt-2">
+<button class="px-4 py-2 text-sm font-medium rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container" id="cancelDeleteBtn" type="button">Cancel</button>
+<button class="px-4 py-2 text-sm font-semibold rounded-lg bg-error text-on-error hover:opacity-90" id="confirmDeleteBtn" type="button">Delete</button>
+</div>
+</div>
+</div>
+<script>
+    const subjectsData = [
+      { code: "CS301", name: "Database Management Systems", dept: "CSE", sem: "Sem 5", type: "THEORY", ltp: "3-1-0", hours: 4, status: "Allocated" },
+      { code: "CS302", name: "Operating Systems Lab", dept: "CSE", sem: "Sem 5", type: "LAB", ltp: "0-0-3", hours: 3, status: "Allocated" },
+      { code: "ME301", name: "Thermodynamics & Heat Transfer", dept: "ME", sem: "Sem 5", type: "THEORY", ltp: "3-1-0", hours: 4, status: "Unallocated" },
+      { code: "MA101", name: "Linear Algebra & Differential Equations", dept: "MATH", sem: "Sem 1", type: "THEORY", ltp: "3-1-0", hours: 4, status: "Allocated" },
+      { code: "EC204", name: "Digital Signal Processing", dept: "ECE", sem: "Sem 4", type: "THEORY", ltp: "3-0-0", hours: 3, status: "Allocated" },
+      { code: "CS402", name: "Machine Learning & Neural Networks", dept: "CSE", sem: "Sem 7", type: "ELECTIVE", ltp: "3-0-0", hours: 3, status: "Unallocated" },
+      { code: "CS318", name: "Capstone Software Engineering Project", dept: "CSE", sem: "Sem 6", type: "PROJECT", ltp: "0-0-4", hours: 4, status: "Allocated" },
+      { code: "ME305", name: "CAD/CAM Manufacturing Lab", dept: "ME", sem: "Sem 5", type: "LAB", ltp: "0-0-2", hours: 2, status: "Allocated" },
+      { code: "MA204", name: "Probability & Stochastic Processes", dept: "MATH", sem: "Sem 4", type: "THEORY", ltp: "3-1-0", hours: 4, status: "Unallocated" },
+      { code: "EC301", name: "VLSI Circuit Design", dept: "ECE", sem: "Sem 5", type: "ELECTIVE", ltp: "3-0-0", hours: 3, status: "Allocated" }
+    ];
+
+    const tableBody = document.getElementById("tableBody");
+    const searchInput = document.getElementById("searchInput");
+    const deptFilter = document.getElementById("deptFilter");
+    const semFilter = document.getElementById("semFilter");
+    const typeFilter = document.getElementById("typeFilter");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+
+    let sortKey = null;
+    let sortAsc = true;
+    let pendingDeleteCode = null;
+
+    function getTypeBadgeClasses(type) {
+      switch (type) {
+        case "THEORY": return "bg-secondary-fixed text-on-secondary-fixed-variant";
+        case "LAB": return "bg-primary-fixed text-on-primary-fixed-variant";
+        case "ELECTIVE": return "bg-tertiary-fixed text-on-tertiary-fixed-variant";
+        case "PROJECT": return "bg-surface-container-high text-on-surface";
+        default: return "bg-surface-container text-on-surface-variant";
+      }
+    }
+
+    function renderTable() {
+      const q = searchInput.value.trim().toLowerCase();
+      const dept = deptFilter.value;
+      const sem = semFilter.value;
+      const type = typeFilter.value;
+
+      let filtered = subjectsData.filter(item => {
+        const matchesQuery = !q || item.code.toLowerCase().includes(q) || item.name.toLowerCase().includes(q);
+        const matchesDept = !dept || item.dept === dept;
+        const matchesSem = !sem || item.sem === sem;
+        const matchesType = !type || item.type === type;
+        return matchesQuery && matchesDept && matchesSem && matchesType;
+      });
+
+      if (sortKey) {
+        filtered.sort((a, b) => {
+          const valA = a[sortKey];
+          const valB = b[sortKey];
+          if (typeof valA === "number") return sortAsc ? valA - valB : valB - valA;
+          return sortAsc ? String(valA).localeCompare(String(valB)) : String(valB).localeCompare(String(valA));
+        });
+      }
+
+      tableBody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-surface-container-low/70 dark:hover:bg-surface-variant/10 transition-colors">
+          <td class="px-5 py-3.5 font-label font-semibold text-primary dark:text-inverse-primary whitespace-nowrap">${item.code}</td>
+          <td class="px-5 py-3.5 font-medium text-on-surface dark:text-inverse-on-surface">${item.name}</td>
+          <td class="px-5 py-3.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-surface-container text-on-surface-variant dark:bg-surface-variant/30 dark:text-inverse-on-surface">
+              ${item.dept}
+            </span>
+          </td>
+          <td class="px-5 py-3.5 text-on-surface-variant dark:text-surface-variant whitespace-nowrap">${item.sem}</td>
+          <td class="px-5 py-3.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold tracking-wide ${getTypeBadgeClasses(item.type)}">
+              ${item.type}
+            </span>
+          </td>
+          <td class="px-5 py-3.5 font-label tabular-nums text-on-surface dark:text-inverse-on-surface whitespace-nowrap">${item.ltp}</td>
+          <td class="px-5 py-3.5">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-label font-medium tabular-nums bg-surface-container-low border border-outline-variant text-on-surface dark:bg-surface-variant/20 dark:text-inverse-on-surface">
+              ${item.hours} hrs/wk
+            </span>
+          </td>
+          <td class="px-5 py-3.5">
+            ${item.status === "Allocated"
+              ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed-variant">
+                   <span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant"></span>
+                   Allocated
+                 </span>`
+              : `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-error-container/60 text-on-error-container">
+                   <span class="w-1.5 h-1.5 rounded-full bg-on-error-container"></span>
+                   Unallocated
+                 </span>`
+            }
+          </td>
+          <td class="px-5 py-3.5 text-right whitespace-nowrap">
+            <div class="inline-flex items-center gap-1">
+              <button type="button" aria-label="Edit ${item.code}" class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              <button type="button" onclick="openDeleteModal('${item.code}')" aria-label="Delete ${item.code}" class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/40 transition-colors focus:outline-none focus:ring-2 focus:ring-secondary">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // Filter listeners
+    [searchInput, deptFilter, semFilter, typeFilter].forEach(el => {
+      el.addEventListener("input", renderTable);
+      el.addEventListener("change", renderTable);
+    });
+
+    resetFiltersBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      deptFilter.value = "";
+      semFilter.value = "";
+      typeFilter.value = "";
+      sortKey = null;
+      renderTable();
+    });
+
+    // Sort listeners
+    document.querySelectorAll("th[data-sort]").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.getAttribute("data-sort");
+        if (sortKey === key) {
+          sortAsc = !sortAsc;
+        } else {
+          sortKey = key;
+          sortAsc = true;
+        }
+        renderTable();
+      });
+    });
+
+    // Theme Toggle
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+
+    // Add Modal
+    const addModal = document.getElementById("addSubjectModal");
+    document.getElementById("openAddModalBtn").addEventListener("click", () => {
+      addModal.classList.remove("hidden");
+      addModal.classList.add("flex");
+    });
+    [document.getElementById("closeAddModalBtn"), document.getElementById("cancelAddModalBtn")].forEach(btn => {
+      btn.addEventListener("click", () => {
+        addModal.classList.add("hidden");
+        addModal.classList.remove("flex");
+      });
+    });
+    document.getElementById("addSubjectForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      addModal.classList.add("hidden");
+      addModal.classList.remove("flex");
+    });
+
+    // Delete Modal
+    const deleteModal = document.getElementById("deleteModal");
+    window.openDeleteModal = (code) => {
+      pendingDeleteCode = code;
+      document.getElementById("deleteTargetCode").textContent = code;
+      deleteModal.classList.remove("hidden");
+      deleteModal.classList.add("flex");
+    };
+    document.getElementById("cancelDeleteBtn").addEventListener("click", () => {
+      deleteModal.classList.add("hidden");
+      deleteModal.classList.remove("flex");
+    });
+    document.getElementById("confirmDeleteBtn").addEventListener("click", () => {
+      const idx = subjectsData.findIndex(s => s.code === pendingDeleteCode);
+      if (idx !== -1) subjectsData.splice(idx, 1);
+      deleteModal.classList.add("hidden");
+      deleteModal.classList.remove("flex");
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body></html>

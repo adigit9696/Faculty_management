@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Assign Subjects — Faculty Workload Management System</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary": "#0051d5",
+            "on-primary-container": "#8aa4cf",
+            "surface-container-highest": "#e0e3e5",
+            "surface-dim": "#d8dadc",
+            "surface-variant": "#e0e3e5",
+            "primary": "#022448",
+            "error": "#ba1a1a",
+            "inverse-primary": "#adc8f5",
+            "on-secondary-container": "#fefcff",
+            "surface-bright": "#f7f9fb",
+            "on-error-container": "#93000a",
+            "on-surface": "#191c1e",
+            "inverse-surface": "#2d3133",
+            "on-tertiary-fixed-variant": "#005323",
+            "tertiary": "#002b0f",
+            "background": "#f7f9fb",
+            "on-tertiary-fixed": "#00210a",
+            "outline-variant": "#c4c6cf",
+            "primary-container": "#1e3a5f",
+            "secondary-container": "#316bf3",
+            "outline": "#74777f",
+            "surface-container-high": "#e6e8ea",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#55b66c",
+            "on-secondary-fixed-variant": "#003ea8",
+            "tertiary-container": "#00431b",
+            "surface": "#f7f9fb",
+            "primary-fixed-dim": "#adc8f5",
+            "tertiary-fixed-dim": "#79db8d",
+            "surface-container": "#eceef0",
+            "surface-container-low": "#f2f4f6",
+            "inverse-on-surface": "#eff1f3",
+            "tertiary-fixed": "#95f8a7",
+            "on-surface-variant": "#43474e",
+            "secondary-fixed-dim": "#b4c5ff",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#dbe1ff",
+            "on-primary-fixed-variant": "#2d486d",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#00174b",
+            "surface-tint": "#455f87",
+            "on-background": "#191c1e",
+            "primary-fixed": "#d5e3ff",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#001c3b",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface font-body antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-on-surface/40 z-30 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- Left Sidebar (SideNavBar) -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-primary dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-none z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</div>
+<div class="min-w-0">
+<div class="text-lg font-headline font-bold text-on-primary dark:text-inverse-on-surface leading-tight truncate">Faculty Workload</div>
+<div class="text-xs text-on-primary-container dark:text-on-surface-variant truncate">Admin Console</div>
+</div>
+</div>
+<!-- 6 Navigation Links ONLY -->
+<nav aria-label="Main Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span>Departments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span>Faculty</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Subjects</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm bg-primary-container text-on-primary dark:text-inverse-primary font-bold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">assignment_ind</span>
+<span>Allocations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Workload Reports</span>
+</a>
+</nav>
+</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="lg:pl-64 min-h-screen flex flex-col">
+<!-- Sticky Topbar (TopNavBar) -->
+<header class="sticky top-0 z-20 w-full h-14 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm">
+<div class="flex justify-between items-center w-full h-full px-6 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<button aria-label="Open navigation" class="lg:hidden p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container focus:outline-none focus:ring-2 focus:ring-secondary" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-label font-semibold bg-primary-fixed text-on-primary-fixed dark:bg-primary-container dark:text-inverse-primary">
+            AY 2025-2026
+          </span>
+</div>
+<div class="flex items-center gap-3">
+<!-- Light/Dark Toggle Switch -->
+<button aria-label="Toggle color theme" class="p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" onclick="toggleTheme()" title="Toggle Light/Dark Mode" type="button">
+<span class="material-symbols-outlined text-[20px]">contrast</span>
+</button>
+<div class="h-5 w-px bg-outline-variant/60 dark:bg-outline/60"></div>
+<!-- Admin Name & Sign Out -->
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold">
+              AD
+            </div>
+<span class="text-sm font-medium text-on-surface dark:text-inverse-on-surface hidden sm:inline">Academic Dean</span>
+</div>
+<button aria-label="Sign Out" class="p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant hover:text-error transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" title="Sign Out" type="button">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Workspace -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-7">
+<!-- Top Row / Page Header -->
+<div class="flex flex-col gap-5 mb-7">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<h1 class="text-2xl font-headline font-bold tracking-tight text-on-surface dark:text-inverse-on-surface">Assign Subjects</h1>
+<!-- Segmented View Tabs -->
+<div class="inline-flex p-1 rounded-lg bg-surface-container dark:bg-surface-variant/20 border border-outline-variant/60 dark:border-outline/40 self-start sm:self-auto">
+<button class="px-3.5 py-1.5 rounded-md text-sm font-semibold bg-surface-container-lowest dark:bg-primary text-on-surface dark:text-on-primary shadow-sm transition-colors" type="button">
+              Assign Subjects
+            </button>
+<button class="px-3.5 py-1.5 rounded-md text-sm font-medium text-on-surface-variant dark:text-inverse-on-surface/70 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" type="button">
+              All Allocations
+            </button>
+</div>
+</div>
+<!-- Department Selector Pills & Academic Year -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div aria-label="Department selector" class="flex flex-wrap items-center gap-2" role="group">
+<button class="dept-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-primary text-on-primary transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="selectDepartment(this, 'CSE')" type="button">
+              CSE
+            </button>
+<button class="dept-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface-container-lowest dark:bg-surface-variant/20 text-on-surface-variant dark:text-inverse-on-surface/80 border border-outline-variant/70 dark:border-outline/50 hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="selectDepartment(this, 'ECE')" type="button">
+              ECE
+            </button>
+<button class="dept-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface-container-lowest dark:bg-surface-variant/20 text-on-surface-variant dark:text-inverse-on-surface/80 border border-outline-variant/70 dark:border-outline/50 hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="selectDepartment(this, 'ME')" type="button">
+              ME
+            </button>
+<button class="dept-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface-container-lowest dark:bg-surface-variant/20 text-on-surface-variant dark:text-inverse-on-surface/80 border border-outline-variant/70 dark:border-outline/50 hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="selectDepartment(this, 'MATH')" type="button">
+              MATH
+            </button>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant dark:text-inverse-on-surface/70">
+<span>Academic Year:</span>
+<span class="font-label font-semibold text-on-surface dark:text-inverse-on-surface">2025-2026</span>
+</div>
+</div>
+</div>
+<!-- 2-Column Master-Detail Workspace -->
+<div class="flex flex-col lg:flex-row gap-6 items-start">
+<!-- Left Column (35% width): CSE Teachers -->
+<section class="w-full lg:w-[35%] bg-surface-container-lowest dark:bg-surface-variant/10 border border-outline-variant/70 dark:border-outline/40 rounded-xl p-5">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-sm font-headline font-bold text-on-surface dark:text-inverse-on-surface" id="dept-teachers-heading">CSE Teachers</h2>
+<span class="text-xs font-label text-on-surface-variant dark:text-inverse-on-surface/60">3 faculty</span>
+</div>
+<div class="space-y-3" id="teacher-list">
+<!-- Teacher 1: Selected -->
+<button class="teacher-card w-full text-left p-3.5 rounded-lg border-2 border-secondary bg-secondary-fixed/20 dark:bg-secondary/10 transition-all focus:outline-none focus:ring-2 focus:ring-secondary" data-teacher="arvind" onclick="selectTeacher('arvind')" type="button">
+<div class="flex items-start justify-between gap-2 mb-1">
+<div>
+<div class="text-sm font-semibold text-on-surface dark:text-inverse-on-surface">Dr. Arvind Kulkarni</div>
+<div class="text-xs text-on-surface-variant dark:text-inverse-on-surface/70">Professor</div>
+</div>
+<span class="text-xs font-label font-medium text-secondary dark:text-inverse-primary tabular-nums whitespace-nowrap">11 / 14 hrs, 3h free</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high dark:bg-outline/30 rounded-full overflow-hidden mt-2.5">
+<div class="h-full bg-secondary rounded-full transition-all duration-300" style="width: 78.5%"></div>
+</div>
+</button>
+<!-- Teacher 2: Overloaded -->
+<button class="teacher-card w-full text-left p-3.5 rounded-lg border border-outline-variant/70 dark:border-outline/40 bg-surface-container-lowest dark:bg-transparent hover:bg-surface-container-low dark:hover:bg-surface-variant/10 transition-all focus:outline-none focus:ring-2 focus:ring-secondary" data-teacher="rohan" onclick="selectTeacher('rohan')" type="button">
+<div class="flex items-start justify-between gap-2 mb-1">
+<div>
+<div class="text-sm font-semibold text-on-surface dark:text-inverse-on-surface">Rohan Verma</div>
+<div class="text-xs text-on-surface-variant dark:text-inverse-on-surface/70">Associate Professor</div>
+</div>
+<span class="inline-flex items-center gap-1 text-xs font-label font-semibold text-error tabular-nums whitespace-nowrap">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                  20 / 18 hrs Overloaded
+                </span>
+</div>
+<div class="w-full h-1.5 bg-error-container dark:bg-error/20 rounded-full overflow-hidden mt-2.5">
+<div class="h-full bg-error rounded-full" style="width: 100%"></div>
+</div>
+</button>
+<!-- Teacher 3: Under-loaded -->
+<button class="teacher-card w-full text-left p-3.5 rounded-lg border border-outline-variant/70 dark:border-outline/40 bg-surface-container-lowest dark:bg-transparent hover:bg-surface-container-low dark:hover:bg-surface-variant/10 transition-all focus:outline-none focus:ring-2 focus:ring-secondary" data-teacher="ananya" onclick="selectTeacher('ananya')" type="button">
+<div class="flex items-start justify-between gap-2 mb-1">
+<div>
+<div class="text-sm font-semibold text-on-surface dark:text-inverse-on-surface">Ananya Sen</div>
+<div class="text-xs text-on-surface-variant dark:text-inverse-on-surface/70">Assistant Professor</div>
+</div>
+<span class="text-xs font-label font-medium text-on-surface-variant dark:text-inverse-on-surface/70 tabular-nums whitespace-nowrap">6 / 18 hrs</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high dark:bg-outline/30 rounded-full overflow-hidden mt-2.5">
+<div class="h-full bg-primary-container dark:bg-inverse-primary rounded-full" style="width: 33.3%"></div>
+</div>
+</button>
+</div>
+</section>
+<!-- Right Column (65% width): Selected Teacher Panel -->
+<section class="w-full lg:w-[65%] bg-surface-container-lowest dark:bg-surface-variant/10 border border-outline-variant/70 dark:border-outline/40 rounded-xl p-6">
+<!-- Selected Teacher Header -->
+<div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-outline-variant/50 dark:border-outline/30">
+<div>
+<h2 class="text-lg font-headline font-bold text-on-surface dark:text-inverse-on-surface" id="selected-teacher-name">
+                Dr. Arvind Kulkarni
+              </h2>
+<p class="text-xs font-label text-on-surface-variant dark:text-inverse-on-surface/70 mt-0.5 tabular-nums" id="selected-teacher-meta">
+                11 / 14 hrs, 3 hrs free
+              </p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-tertiary-fixed/50 text-on-tertiary-fixed-variant dark:bg-tertiary-container dark:text-tertiary-fixed" id="selected-teacher-badge">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+              Optimal Load
+            </span>
+</div>
+<!-- Section 1: Current Schedule Tags / Rows -->
+<div class="py-6">
+<h3 class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant dark:text-inverse-on-surface/60 mb-3">
+              Current Schedule
+            </h3>
+<div class="flex flex-wrap gap-2.5" id="current-schedule-list">
+<div class="inline-flex items-center gap-2.5 px-3 py-2 rounded-lg bg-surface-container-low dark:bg-surface-variant/20 border border-outline-variant/60 dark:border-outline/40 text-sm">
+<span class="font-label font-medium text-on-surface dark:text-inverse-on-surface">CS501 Sec A · 4h</span>
+<div class="flex items-center gap-1 text-on-surface-variant dark:text-inverse-on-surface/60">
+<button class="p-0.5 rounded hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Swap section" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+</button>
+<button class="p-0.5 rounded hover:bg-error-container hover:text-error transition-colors" onclick="removeScheduleItem(this, 4)" title="Remove" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<div class="inline-flex items-center gap-2.5 px-3 py-2 rounded-lg bg-surface-container-low dark:bg-surface-variant/20 border border-outline-variant/60 dark:border-outline/40 text-sm">
+<span class="font-label font-medium text-on-surface dark:text-inverse-on-surface">CS601 Sec B · 4h</span>
+<div class="flex items-center gap-1 text-on-surface-variant dark:text-inverse-on-surface/60">
+<button class="p-0.5 rounded hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Swap section" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+</button>
+<button class="p-0.5 rounded hover:bg-error-container hover:text-error transition-colors" onclick="removeScheduleItem(this, 4)" title="Remove" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<div class="inline-flex items-center gap-2.5 px-3 py-2 rounded-lg bg-surface-container-low dark:bg-surface-variant/20 border border-outline-variant/60 dark:border-outline/40 text-sm">
+<span class="font-label font-medium text-on-surface dark:text-inverse-on-surface">CS701 Sec A · 3h</span>
+<div class="flex items-center gap-1 text-on-surface-variant dark:text-inverse-on-surface/60">
+<button class="p-0.5 rounded hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Swap section" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+</button>
+<button class="p-0.5 rounded hover:bg-error-container hover:text-error transition-colors" onclick="removeScheduleItem(this, 3)" title="Remove" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Available Department Subjects -->
+<div class="pt-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+<h3 class="text-sm font-headline font-bold text-on-surface dark:text-inverse-on-surface">
+                Available Department Subjects
+              </h3>
+<!-- Section Selector Tabs -->
+<div class="inline-flex items-center gap-1 p-0.5 rounded-lg bg-surface-container dark:bg-surface-variant/20 self-start sm:self-auto" role="tablist">
+<button class="sec-tab px-2.5 py-1 rounded-md text-xs font-semibold bg-surface-container-lowest dark:bg-primary text-on-surface dark:text-on-primary shadow-sm transition-colors" onclick="selectSection(this, 'Sec A')" type="button">Sec A</button>
+<button class="sec-tab px-2.5 py-1 rounded-md text-xs font-medium text-on-surface-variant dark:text-inverse-on-surface/70 hover:text-on-surface transition-colors" onclick="selectSection(this, 'Sec B')" type="button">Sec B</button>
+<button class="sec-tab px-2.5 py-1 rounded-md text-xs font-medium text-on-surface-variant dark:text-inverse-on-surface/70 hover:text-on-surface transition-colors" onclick="selectSection(this, 'Sec C')" type="button">Sec C</button>
+<button class="sec-tab px-2.5 py-1 rounded-md text-xs font-medium text-on-surface-variant dark:text-inverse-on-surface/70 hover:text-on-surface transition-colors" onclick="selectSection(this, 'Sec D')" type="button">Sec D</button>
+</div>
+</div>
+<!-- Compact Search Bar -->
+<div class="relative mb-4">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-4 py-2 text-sm rounded-lg bg-surface-container-low dark:bg-surface-variant/10 border border-outline-variant/70 dark:border-outline/40 text-on-surface dark:text-inverse-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="subject-search" oninput="filterSubjects()" placeholder="Search by subject code or title..." type="text"/>
+</div>
+<!-- Subject Rows -->
+<div class="divide-y divide-outline-variant/40 dark:divide-outline/30" id="subjects-list">
+<!-- CS801 -->
+<div class="subject-row py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-code="CS801" data-hours="3" data-title="Cloud &amp; Distributed Systems">
+<div class="min-w-0">
+<div class="flex items-center gap-2.5">
+<span class="font-label text-xs font-semibold px-2 py-0.5 rounded bg-surface-container text-on-surface dark:bg-surface-variant/30 dark:text-inverse-on-surface">CS801</span>
+<span class="text-sm font-medium text-on-surface dark:text-inverse-on-surface truncate">Cloud &amp; Distributed Systems</span>
+</div>
+<div class="flex items-center gap-3 mt-1 text-xs text-on-surface-variant dark:text-inverse-on-surface/70 font-label tabular-nums">
+<span>3-0-0 (3 hrs)</span>
+<span class="text-on-tertiary-fixed-variant dark:text-tertiary-fixed-dim font-medium">Fits: 14/14 hrs</span>
+</div>
+</div>
+<button class="shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-primary-container hover:bg-primary text-on-primary transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="assignSubject(this, 'CS801', 3)" type="button">
+                  Assign
+                </button>
+</div>
+<!-- CS401 -->
+<div class="subject-row py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-code="CS401" data-hours="4" data-title="Database Management Systems">
+<div class="min-w-0">
+<div class="flex items-center gap-2.5">
+<span class="font-label text-xs font-semibold px-2 py-0.5 rounded bg-surface-container text-on-surface dark:bg-surface-variant/30 dark:text-inverse-on-surface">CS401</span>
+<span class="text-sm font-medium text-on-surface dark:text-inverse-on-surface truncate">Database Management Systems</span>
+</div>
+<div class="flex items-center gap-3 mt-1 text-xs text-on-surface-variant dark:text-inverse-on-surface/70 font-label tabular-nums">
+<span>3-1-0 (4 hrs)</span>
+<span class="text-error font-medium">Over cap by 1h</span>
+</div>
+</div>
+<button class="shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-container text-on-surface-variant/60 dark:bg-surface-variant/20 dark:text-inverse-on-surface/40 cursor-not-allowed" disabled="" type="button">
+                  Assign
+                </button>
+</div>
+<!-- CS302 -->
+<div class="subject-row py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-code="CS302" data-hours="4" data-title="Data Structures Lab">
+<div class="min-w-0">
+<div class="flex items-center gap-2.5">
+<span class="font-label text-xs font-semibold px-2 py-0.5 rounded bg-surface-container text-on-surface dark:bg-surface-variant/30 dark:text-inverse-on-surface">CS302</span>
+<span class="text-sm font-medium text-on-surface dark:text-inverse-on-surface truncate">Data Structures Lab</span>
+</div>
+<div class="flex items-center gap-3 mt-1 text-xs text-on-surface-variant dark:text-inverse-on-surface/70 font-label tabular-nums">
+<span>0-0-4 (4 hrs)</span>
+<span class="text-error font-medium">Over cap by 1h</span>
+</div>
+</div>
+<button class="shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-container text-on-surface-variant/60 dark:bg-surface-variant/20 dark:text-inverse-on-surface/40 cursor-not-allowed" disabled="" type="button">
+                  Assign
+                </button>
+</div>
+<!-- CS702 -->
+<div class="subject-row py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-code="CS702" data-hours="3" data-title="Applied Machine Learning">
+<div class="min-w-0">
+<div class="flex items-center gap-2.5">
+<span class="font-label text-xs font-semibold px-2 py-0.5 rounded bg-surface-container text-on-surface dark:bg-surface-variant/30 dark:text-inverse-on-surface">CS702</span>
+<span class="text-sm font-medium text-on-surface dark:text-inverse-on-surface truncate">Applied Machine Learning</span>
+</div>
+<div class="flex items-center gap-3 mt-1 text-xs text-on-surface-variant dark:text-inverse-on-surface/70 font-label tabular-nums">
+<span>3-0-0 (3 hrs)</span>
+<span class="text-on-tertiary-fixed-variant dark:text-tertiary-fixed-dim font-medium">Fits: 14/14 hrs</span>
+</div>
+</div>
+<button class="shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-primary-container hover:bg-primary text-on-primary transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="assignSubject(this, 'CS702', 3)" type="button">
+                  Assign
+                </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    let currentSection = 'Sec A';
+    let currentHours = 11;
+    const maxHours = 14;
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+      } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+      }
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function selectDepartment(btn, dept) {
+      document.querySelectorAll('.dept-pill').forEach(el => {
+        el.className = 'dept-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface-container-lowest dark:bg-surface-variant/20 text-on-surface-variant dark:text-inverse-on-surface/80 border border-outline-variant/70 dark:border-outline/50 hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary';
+      });
+      btn.className = 'dept-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-primary text-on-primary transition-colors focus:outline-none focus:ring-2 focus:ring-secondary';
+      document.getElementById('dept-teachers-heading').textContent = `${dept} Teachers`;
+    }
+
+    function selectSection(btn, sec) {
+      currentSection = sec;
+      document.querySelectorAll('.sec-tab').forEach(el => {
+        el.className = 'sec-tab px-2.5 py-1 rounded-md text-xs font-medium text-on-surface-variant dark:text-inverse-on-surface/70 hover:text-on-surface transition-colors';
+      });
+      btn.className = 'sec-tab px-2.5 py-1 rounded-md text-xs font-semibold bg-surface-container-lowest dark:bg-primary text-on-surface dark:text-on-primary shadow-sm transition-colors';
+    }
+
+    function selectTeacher(id) {
+      document.querySelectorAll('.teacher-card').forEach(card => {
+        card.className = 'teacher-card w-full text-left p-3.5 rounded-lg border border-outline-variant/70 dark:border-outline/40 bg-surface-container-lowest dark:bg-transparent hover:bg-surface-container-low dark:hover:bg-surface-variant/10 transition-all focus:outline-none focus:ring-2 focus:ring-secondary';
+      });
+      const active = document.querySelector(`[data-teacher="${id}"]`);
+      if (active) {
+        active.className = 'teacher-card w-full text-left p-3.5 rounded-lg border-2 border-secondary bg-secondary-fixed/20 dark:bg-secondary/10 transition-all focus:outline-none focus:ring-2 focus:ring-secondary';
+      }
+
+      const data = {
+        arvind: { name: 'Dr. Arvind Kulkarni', meta: `${currentHours} / 14 hrs, ${14 - currentHours} hrs free`, badge: 'Optimal Load' },
+        rohan: { name: 'Rohan Verma', meta: '20 / 18 hrs, Overloaded by 2 hrs', badge: 'Overloaded' },
+        ananya: { name: 'Ananya Sen', meta: '6 / 18 hrs, 12 hrs free', badge: 'Under-loaded' }
+      };
+      const t = data[id];
+      if (t) {
+        document.getElementById('selected-teacher-name').textContent = t.name;
+        document.getElementById('selected-teacher-meta').textContent = t.meta;
+      }
+    }
+
+    function filterSubjects() {
+      const q = document.getElementById('subject-search').value.toLowerCase();
+      document.querySelectorAll('.subject-row').forEach(row => {
+        const code = row.dataset.code.toLowerCase();
+        const title = row.dataset.title.toLowerCase();
+        row.style.display = (code.includes(q) || title.includes(q)) ? '' : 'none';
+      });
+    }
+
+    function assignSubject(btn, code, hours) {
+      if (currentHours + hours > maxHours) return;
+      currentHours += hours;
+
+      const list = document.getElementById('current-schedule-list');
+      const tag = document.createElement('div');
+      tag.className = 'inline-flex items-center gap-2.5 px-3 py-2 rounded-lg bg-surface-container-low dark:bg-surface-variant/20 border border-outline-variant/60 dark:border-outline/40 text-sm';
+      tag.innerHTML = `
+        <span class="font-label font-medium text-on-surface dark:text-inverse-on-surface">${code} ${currentSection} · ${hours}h</span>
+        <div class="flex items-center gap-1 text-on-surface-variant dark:text-inverse-on-surface/60">
+          <button type="button" class="p-0.5 rounded hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Swap section">
+            <span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+          </button>
+          <button type="button" onclick="removeScheduleItem(this, ${hours})" class="p-0.5 rounded hover:bg-error-container hover:text-error transition-colors" title="Remove">
+            <span class="material-symbols-outlined text-[16px]">close</span>
+          </button>
+        </div>
+      `;
+      list.appendChild(tag);
+
+      btn.textContent = 'Assigned';
+      btn.disabled = true;
+      btn.className = 'shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-container text-on-surface-variant/60 dark:bg-surface-variant/20 dark:text-inverse-on-surface/40 cursor-not-allowed';
+
+      updateHoursDisplay();
+    }
+
+    function removeScheduleItem(btn, hours) {
+      btn.closest('.inline-flex').remove();
+      currentHours = Math.max(0, currentHours - hours);
+      updateHoursDisplay();
+    }
+
+    function updateHoursDisplay() {
+      const free = Math.max(0, maxHours - currentHours);
+      document.getElementById('selected-teacher-meta').textContent = `${currentHours} / ${maxHours} hrs, ${free} hrs free`;
+    }
+  </script>
+</body></html>

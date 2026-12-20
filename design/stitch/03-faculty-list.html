@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Faculty Directory — Faculty Workload Management System</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#dbe1ff",
+            "secondary": "#0051d5",
+            "primary-fixed": "#d5e3ff",
+            "on-tertiary-fixed": "#00210a",
+            "surface-bright": "#f7f9fb",
+            "error-container": "#ffdad6",
+            "on-primary": "#ffffff",
+            "tertiary": "#002b0f",
+            "tertiary-container": "#00431b",
+            "surface-container-high": "#e6e8ea",
+            "on-surface": "#191c1e",
+            "surface-container": "#eceef0",
+            "primary-fixed-dim": "#adc8f5",
+            "surface-container-highest": "#e0e3e5",
+            "on-primary-container": "#8aa4cf",
+            "primary": "#022448",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed": "#95f8a7",
+            "surface-tint": "#455f87",
+            "primary-container": "#1e3a5f",
+            "inverse-on-surface": "#eff1f3",
+            "on-secondary-container": "#fefcff",
+            "on-error": "#ffffff",
+            "outline-variant": "#c4c6cf",
+            "secondary-container": "#316bf3",
+            "on-tertiary-fixed-variant": "#005323",
+            "inverse-surface": "#2d3133",
+            "on-primary-fixed-variant": "#2d486d",
+            "tertiary-fixed-dim": "#79db8d",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#adc8f5",
+            "outline": "#74777f",
+            "on-tertiary-container": "#55b66c",
+            "on-background": "#191c1e",
+            "on-secondary-fixed-variant": "#003ea8",
+            "background": "#f7f9fb",
+            "on-surface-variant": "#43474e",
+            "on-secondary-fixed": "#00174b",
+            "surface-dim": "#d8dadc",
+            "on-error-container": "#93000a",
+            "surface-variant": "#e0e3e5",
+            "on-primary-fixed": "#001c3b",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-container-low": "#f2f4f6",
+            "on-tertiary": "#ffffff",
+            "surface": "#f7f9fb",
+            "error": "#ba1a1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex">
+<!-- Fixed Left Sidebar (248px / w-64) -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-primary dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-none z-30 hidden md:block">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shrink-0">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+<path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+</svg>
+</div>
+<div class="min-w-0">
+<div class="text-lg font-headline font-bold text-on-primary dark:text-inverse-on-surface leading-tight truncate">Faculty Workload</div>
+<div class="text-xs text-on-primary-container dark:text-on-surface-variant font-medium truncate">Admin Console</div>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav aria-label="Main Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span>Departments</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm bg-primary-container text-on-primary dark:text-inverse-primary font-bold transition-colors duration-150 focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span>Faculty</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Subjects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment_ind</span>
+<span>Allocations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Workload Reports</span>
+</a>
+</nav>
+</div>
+<!-- Policy Threshold Footer -->
+<div class="rounded-xl bg-primary-container/70 border border-outline-variant/20 p-3.5">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-xs font-medium text-on-primary-container">Policy Threshold</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed-variant">
+            Active
+          </span>
+</div>
+<div class="font-mono-code text-sm font-semibold text-on-primary tabular-nums">18 hrs/wk</div>
+<p class="text-[11px] text-on-primary-container mt-0.5">Standard full-time load</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="flex-1 md:ml-64 flex flex-col min-w-0">
+<!-- Sticky 60px Top Navigation Bar -->
+<header class="sticky top-0 w-full bg-surface-container-lowest dark:bg-inverse-surface shadow-sm z-20 h-[60px] flex items-center">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<!-- Left: Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Home</a>
+<svg aria-hidden="true" class="w-4 h-4 text-outline" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="m9 18 6-6-6-6"></path>
+</svg>
+<span class="font-semibold text-on-surface dark:text-inverse-on-surface">Faculty</span>
+</nav>
+<!-- Right: AY Pill, Theme Toggle, Admin Chip -->
+<div class="flex items-center gap-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono-code font-semibold bg-secondary-fixed text-on-secondary-fixed-variant">
+            AY 2025-2026
+          </span>
+<!-- Light/Dark Toggle Switch -->
+<button aria-label="Toggle Light/Dark Theme" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container transition-colors focus:ring-2 focus:ring-secondary" id="theme-toggle" type="button">
+<span class="material-symbols-outlined text-[18px]">contrast</span>
+<span id="theme-label">Light</span>
+</button>
+<!-- Admin Profile Chip -->
+<div class="flex items-center gap-2.5 pl-3 border-l border-outline-variant/50">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold">
+              AD
+            </div>
+<div class="hidden sm:block text-left leading-tight">
+<div class="text-xs font-semibold text-on-surface dark:text-inverse-on-surface">Academic Dean</div>
+<div class="text-[11px] text-on-surface-variant">Provost Office</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-6 py-6 space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-2xl font-headline font-bold text-on-surface tracking-tight">Faculty Directory</h1>
+<p class="text-sm text-on-surface-variant mt-1">Manage academic staff, department assignments, and weekly capacity limits.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary text-sm font-semibold hover:bg-primary transition-colors focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 shrink-0" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 5v14M5 12h14"></path>
+</svg>
+<span>Add Faculty</span>
+</button>
+</div>
+<!-- Filter Toolbar Card -->
+<section aria-label="Faculty Filters" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+<!-- Search Input -->
+<div class="md:col-span-5 relative">
+<svg aria-hidden="true" class="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<path d="m21 21-4.3-4.3"></path>
+</svg>
+<input class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary" id="search-input" placeholder="Search by name, code, or email..." type="text"/>
+</div>
+<!-- Department Dropdown -->
+<div class="md:col-span-2">
+<select aria-label="Filter by Department" class="w-full px-3 py-2 text-sm rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary" id="dept-filter">
+<option value="ALL">All Departments</option>
+<option value="CSE">CSE</option>
+<option value="ECE">ECE</option>
+<option value="ME">ME</option>
+<option value="MATH">MATH</option>
+</select>
+</div>
+<!-- Designation Dropdown -->
+<div class="md:col-span-2">
+<select aria-label="Filter by Designation" class="w-full px-3 py-2 text-sm rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary" id="desig-filter">
+<option value="ALL">All Designations</option>
+<option value="Professor">Professor</option>
+<option value="Associate Professor">Associate Professor</option>
+<option value="Assistant Professor">Assistant Professor</option>
+</select>
+</div>
+<!-- Status Filter -->
+<div class="md:col-span-2">
+<select aria-label="Filter by Status" class="w-full px-3 py-2 text-sm rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary" id="status-filter">
+<option value="ALL">All Statuses</option>
+<option value="ACTIVE">Active</option>
+<option value="INACTIVE">Inactive</option>
+</select>
+</div>
+<!-- Reset Button -->
+<div class="md:col-span-1 flex justify-end">
+<button class="w-full px-3 py-2 text-sm font-medium rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" id="reset-filters" type="button">
+              Reset
+            </button>
+</div>
+</div>
+</section>
+<!-- Data Table Card -->
+<section aria-label="Faculty Directory Table" class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant text-xs font-semibold text-on-surface-variant uppercase tracking-wider">
+<th aria-sort="ascending" class="py-3.5 cursor-pointer select-none hover:text-on-surface px-2.5" data-sort="code" scope="col">
+<div class="inline-flex items-center gap-1.5">
+<span>Employee Code</span>
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path>
+</svg>
+</div>
+</th>
+<th aria-sort="none" class="py-3.5 cursor-pointer select-none hover:text-on-surface px-2.5" data-sort="name" scope="col">
+<div class="inline-flex items-center gap-1.5">
+<span>Full Name &amp; Email</span>
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path>
+</svg>
+</div>
+</th>
+<th aria-sort="none" class="py-3.5 cursor-pointer select-none hover:text-on-surface px-2.5" data-sort="dept" scope="col">
+<div class="inline-flex items-center gap-1.5">
+<span>Department</span>
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path>
+</svg>
+</div>
+</th>
+<th aria-sort="none" class="py-3.5 cursor-pointer select-none hover:text-on-surface px-2.5" data-sort="desig" scope="col">
+<div class="inline-flex items-center gap-1.5">
+<span>Designation</span>
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path>
+</svg>
+</div>
+</th>
+<th aria-sort="none" class="py-3.5 cursor-pointer select-none hover:text-on-surface px-2.5" data-sort="qual" scope="col">
+<div class="inline-flex items-center gap-1.5">
+<span>Qualification</span>
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path>
+</svg>
+</div>
+</th>
+<th aria-sort="none" class="py-3.5 cursor-pointer select-none hover:text-on-surface text-right px-2.5" data-sort="hours" scope="col">
+<div class="inline-flex items-center justify-end gap-1.5">
+<span>Max Hours/Wk</span>
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path>
+</svg>
+</div>
+</th>
+<th aria-sort="none" class="py-3.5 cursor-pointer select-none hover:text-on-surface px-2.5" data-sort="status" scope="col">
+<div class="inline-flex items-center gap-1.5">
+<span>Status</span>
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path>
+</svg>
+</div>
+</th>
+<th class="py-3.5 text-right px-2.5" scope="col">Row Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60 text-sm" id="faculty-tbody">
+<!-- Rows rendered by JS -->
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 py-3.5 border-t border-outline-variant bg-surface-container-lowest">
+<div class="text-xs text-on-surface-variant" id="pagination-info">
+            Showing <span class="font-semibold text-on-surface">1-10</span> of <span class="font-semibold text-on-surface">12</span> faculty
+          </div>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 text-xs font-medium rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors disabled:opacity-50" disabled="" type="button">
+              Previous
+            </button>
+<button aria-current="page" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-primary-container text-on-primary" type="button">
+              1
+            </button>
+<button class="px-3 py-1.5 text-xs font-medium rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+              2
+            </button>
+<button class="px-3 py-1.5 text-xs font-medium rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+              Next
+            </button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+    const facultyData = [
+      { code: "FAC-CSE-001", name: "Dr. Elena Rostova", email: "e.rostova@university.edu", dept: "CSE", desig: "Professor", qual: "Ph.D.", hours: 16, status: "ACTIVE" },
+      { code: "FAC-CSE-002", name: "Dr. Marcus Vance", email: "m.vance@university.edu", dept: "CSE", desig: "Associate Professor", qual: "Ph.D.", hours: 18, status: "ACTIVE" },
+      { code: "FAC-CSE-003", name: "Prof. Priya Nair", email: "p.nair@university.edu", dept: "CSE", desig: "Assistant Professor", qual: "M.Tech", hours: 20, status: "ACTIVE" },
+      { code: "FAC-ECE-004", name: "Dr. Julian Thorne", email: "j.thorne@university.edu", dept: "ECE", desig: "Professor", qual: "Ph.D.", hours: 16, status: "ACTIVE" },
+      { code: "FAC-ECE-005", name: "Dr. Clara Chen", email: "c.chen@university.edu", dept: "ECE", desig: "Associate Professor", qual: "Ph.D.", hours: 18, status: "INACTIVE" },
+      { code: "FAC-ECE-006", name: "Prof. Samuel Okafor", email: "s.okafor@university.edu", dept: "ECE", desig: "Assistant Professor", qual: "M.Tech", hours: 20, status: "ACTIVE" },
+      { code: "FAC-ME-007", name: "Dr. Henrik Lindqvist", email: "h.lindqvist@university.edu", dept: "ME", desig: "Professor", qual: "Ph.D.", hours: 16, status: "ACTIVE" },
+      { code: "FAC-ME-008", name: "Dr. Nadia Al-Mansoor", email: "n.almansoor@university.edu", dept: "ME", desig: "Associate Professor", qual: "Ph.D.", hours: 18, status: "ACTIVE" },
+      { code: "FAC-ME-009", name: "Prof. David Kowalski", email: "d.kowalski@university.edu", dept: "ME", desig: "Assistant Professor", qual: "M.Tech", hours: 20, status: "INACTIVE" },
+      { code: "FAC-MATH-010", name: "Dr. Sofia Morales", email: "s.morales@university.edu", dept: "MATH", desig: "Professor", qual: "Ph.D.", hours: 16, status: "ACTIVE" },
+      { code: "FAC-MATH-011", name: "Dr. Arthur Pendelton", email: "a.pendelton@university.edu", dept: "MATH", desig: "Associate Professor", qual: "Ph.D.", hours: 18, status: "ACTIVE" },
+      { code: "FAC-MATH-012", name: "Prof. Mei-Ling Zhou", email: "m.zhou@university.edu", dept: "MATH", desig: "Assistant Professor", qual: "M.Sc.", hours: 20, status: "ACTIVE" }
+    ];
+
+    const tbody = document.getElementById("faculty-tbody");
+    const searchInput = document.getElementById("search-input");
+    const deptFilter = document.getElementById("dept-filter");
+    const desigFilter = document.getElementById("desig-filter");
+    const statusFilter = document.getElementById("status-filter");
+    const resetBtn = document.getElementById("reset-filters");
+    const paginationInfo = document.getElementById("pagination-info");
+
+    let currentSort = { key: "code", asc: true };
+
+    function renderRows(data) {
+      tbody.innerHTML = "";
+      if (data.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="px-4 py-10 text-center text-sm text-on-surface-variant">
+              No faculty members match the selected filters.
+            </td>
+          </tr>
+        `;
+        paginationInfo.innerHTML = `Showing <span class="font-semibold text-on-surface">0</span> of <span class="font-semibold text-on-surface">0</span> faculty`;
+        return;
+      }
+
+      data.forEach((f) => {
+        const statusBadge = f.status === "ACTIVE"
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed-variant">ACTIVE</span>`
+          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-surface-container text-on-surface-variant">INACTIVE</span>`;
+
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-surface-container-low/70 transition-colors";
+        tr.innerHTML = `
+          <td class="px-4 py-3.5 font-mono-code text-xs font-semibold text-on-surface whitespace-nowrap">${f.code}</td>
+          <td class="px-4 py-3.5">
+            <div class="font-semibold text-on-surface">${f.name}</div>
+            <div class="text-xs text-on-surface-variant">${f.email}</div>
+          </td>
+          <td class="px-4 py-3.5 whitespace-nowrap">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed-variant">${f.dept}</span>
+          </td>
+          <td class="px-4 py-3.5 text-on-surface whitespace-nowrap">${f.desig}</td>
+          <td class="px-4 py-3.5 text-on-surface-variant whitespace-nowrap">${f.qual}</td>
+          <td class="px-4 py-3.5 text-right font-mono-code tabular-nums font-semibold text-on-surface whitespace-nowrap">${f.hours}</td>
+          <td class="px-4 py-3.5 whitespace-nowrap">${statusBadge}</td>
+          <td class="px-4 py-3.5 text-right whitespace-nowrap">
+            <div class="inline-flex items-center justify-end gap-1">
+              <button type="button" aria-label="View ${f.name}" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-secondary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+              <button type="button" aria-label="Edit ${f.name}" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-secondary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                  <path d="m15 5 4 4"/>
+                </svg>
+              </button>
+              <button type="button" aria-label="Deactivate ${f.name}" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 6h18"/>
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                </svg>
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const shown = Math.min(10, data.length);
+      paginationInfo.innerHTML = `Showing <span class="font-semibold text-on-surface">1-${shown}</span> of <span class="font-semibold text-on-surface">${data.length}</span> faculty`;
+    }
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      const dept = deptFilter.value;
+      const desig = desigFilter.value;
+      const status = statusFilter.value;
+
+      let filtered = facultyData.filter((f) => {
+        const matchesQ = !q || f.name.toLowerCase().includes(q) || f.code.toLowerCase().includes(q) || f.email.toLowerCase().includes(q);
+        const matchesDept = dept === "ALL" || f.dept === dept;
+        const matchesDesig = desig === "ALL" || f.desig === desig;
+        const matchesStatus = status === "ALL" || f.status === status;
+        return matchesQ && matchesDept && matchesDesig && matchesStatus;
+      });
+
+      filtered.sort((a, b) => {
+        const valA = a[currentSort.key];
+        const valB = b[currentSort.key];
+        if (typeof valA === "number") {
+          return currentSort.asc ? valA - valB : valB - valA;
+        }
+        return currentSort.asc ? String(valA).localeCompare(String(valB)) : String(valB).localeCompare(String(valA));
+      });
+
+      renderRows(filtered);
+    }
+
+    searchInput.addEventListener("input", applyFilters);
+    deptFilter.addEventListener("change", applyFilters);
+    desigFilter.addEventListener("change", applyFilters);
+    statusFilter.addEventListener("change", applyFilters);
+
+    resetBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      deptFilter.value = "ALL";
+      desigFilter.value = "ALL";
+      statusFilter.value = "ALL";
+      applyFilters();
+    });
+
+    document.querySelectorAll("th[data-sort]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const key = th.getAttribute("data-sort");
+        if (currentSort.key === key) {
+          currentSort.asc = !currentSort.asc;
+        } else {
+          currentSort.key = key;
+          currentSort.asc = true;
+        }
+        document.querySelectorAll("th[data-sort]").forEach((h) => h.setAttribute("aria-sort", "none"));
+        th.setAttribute("aria-sort", currentSort.asc ? "ascending" : "descending");
+        applyFilters();
+      });
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeLabel = document.getElementById("theme-label");
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      themeLabel.textContent = isDark ? "Dark" : "Light";
+    });
+
+    // Initial render
+    applyFilters();
+  </script>
+</body></html>

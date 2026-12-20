@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add Faculty Member — Faculty Workload Management System</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "on-secondary-fixed-variant": "#003ea8",
+            "outline-variant": "#c4c6cf",
+            "on-surface-variant": "#43474e",
+            "primary-container": "#1e3a5f",
+            "on-primary": "#ffffff",
+            "tertiary-container": "#00431b",
+            "surface-container-lowest": "#ffffff",
+            "surface-container": "#eceef0",
+            "inverse-on-surface": "#eff1f3",
+            "on-secondary-container": "#fefcff",
+            "secondary-fixed": "#dbe1ff",
+            "surface": "#f7f9fb",
+            "surface-dim": "#d8dadc",
+            "on-tertiary-fixed-variant": "#005323",
+            "secondary-container": "#316bf3",
+            "primary-fixed-dim": "#adc8f5",
+            "surface-variant": "#e0e3e5",
+            "on-surface": "#191c1e",
+            "on-primary-container": "#8aa4cf",
+            "outline": "#74777f",
+            "surface-container-high": "#e6e8ea",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#2d486d",
+            "surface-tint": "#455f87",
+            "secondary": "#0051d5",
+            "tertiary": "#002b0f",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#79db8d",
+            "on-tertiary-container": "#55b66c",
+            "secondary-fixed-dim": "#b4c5ff",
+            "tertiary-fixed": "#95f8a7",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#001c3b",
+            "inverse-surface": "#2d3133",
+            "primary-fixed": "#d5e3ff",
+            "inverse-primary": "#adc8f5",
+            "surface-container-low": "#f2f4f6",
+            "on-background": "#191c1e",
+            "primary": "#022448",
+            "background": "#f7f9fb",
+            "on-secondary-fixed": "#00174b",
+            "on-tertiary": "#ffffff",
+            "surface-bright": "#f7f9fb",
+            "on-tertiary-fixed": "#00210a",
+            "surface-container-highest": "#e0e3e5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background dark:bg-inverse-surface text-on-background dark:text-inverse-on-surface font-body antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<div class="min-h-screen flex">
+<!-- Persistent Left Sidebar (248px / w-64) -->
+<aside aria-label="Primary Navigation" class="fixed left-0 top-0 h-screen w-64 bg-primary dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-none z-30 hidden md:block">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<!-- Top Brand & Nav -->
+<div class="space-y-6">
+<!-- Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center border border-on-primary-container/30 shrink-0">
+<span class="material-symbols-outlined text-on-primary" data-icon="school">school</span>
+</div>
+<div class="min-w-0">
+<div class="text-lg font-headline font-bold text-on-primary dark:text-inverse-on-surface leading-tight truncate">Faculty Workload</div>
+<div class="text-xs font-body text-on-primary-container dark:text-on-surface-variant truncate">Admin Console</div>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span>Departments</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm bg-primary-container text-on-primary dark:text-inverse-primary font-bold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="groups" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span>Faculty</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Subjects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span>Allocations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span>Workload Reports</span>
+</a>
+</nav>
+</div>
+<!-- Policy Threshold Card -->
+<div class="rounded-xl bg-primary-container/80 dark:bg-surface-variant/10 border border-on-primary-container/25 p-3.5 space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-primary dark:text-inverse-on-surface tracking-tight">Policy Threshold</span>
+<span class="material-symbols-outlined text-on-primary-container" data-icon="tune" style="font-size: 16px;">tune</span>
+</div>
+<div class="space-y-1.5 text-xs">
+<div class="flex items-center justify-between text-on-primary-container">
+<span>Standard Cap</span>
+<span class="font-label font-semibold text-on-primary tabular-nums">18 hrs/wk</span>
+</div>
+<div class="flex items-center justify-between text-on-primary-container">
+<span>Overload Alert</span>
+<span class="font-label font-semibold text-tertiary-fixed tabular-nums">&gt; 100%</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- Sticky TopNavBar (60px) -->
+<header class="sticky top-0 w-full bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-none z-20 h-[60px] flex items-center">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Home</a>
+<span class="text-outline">/</span>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Faculty</a>
+<span class="text-outline">/</span>
+<span class="font-semibold text-on-surface dark:text-inverse-on-surface">Add Faculty</span>
+</nav>
+<!-- Right Controls -->
+<div class="flex items-center gap-3">
+<!-- Academic Year Pill -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container dark:bg-surface-variant/20 border border-outline-variant dark:border-outline text-xs font-label font-semibold text-on-surface dark:text-inverse-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              AY 2025-2026
+            </span>
+<!-- Light/Dark Theme Toggle -->
+<button aria-label="Toggle color theme" class="p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" id="theme-toggle" type="button">
+<span class="material-symbols-outlined" data-icon="contrast">contrast</span>
+</button>
+<!-- Admin Profile Chip -->
+<div class="flex items-center gap-2.5 pl-2 border-l border-outline-variant dark:border-outline">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-xs font-bold">
+                AD
+              </div>
+<div class="hidden sm:block leading-tight">
+<div class="text-xs font-semibold text-on-surface dark:text-inverse-on-surface">Academic Dean</div>
+<div class="text-[11px] text-on-surface-variant dark:text-surface-variant">Provost Office</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-6 py-8">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+<div>
+<h1 class="text-2xl font-headline font-bold tracking-tight text-on-surface dark:text-inverse-on-surface">Add Faculty Member</h1>
+<p class="text-sm text-on-surface-variant dark:text-surface-variant mt-1">Register a new faculty profile and configure weekly teaching workload capacity.</p>
+</div>
+<a class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface text-sm font-semibold text-on-surface dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-variant/20 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary shrink-0" href="#">
+<span class="material-symbols-outlined" data-icon="arrow_back" style="font-size: 18px;">arrow_back</span>
+<span>Back to Faculty List</span>
+</a>
+</div>
+<!-- Form Card -->
+<form class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-xl shadow-sm overflow-hidden" id="faculty-form" novalidate="">
+<div class="p-6 space-y-8">
+<!-- Accessible Validation Summary Alert Banner -->
+<div aria-labelledby="validation-summary-title" class="rounded-lg border border-error/40 bg-error-container px-4 py-3.5 flex items-start gap-3" role="alert">
+<span class="material-symbols-outlined text-on-error-container mt-0.5 shrink-0" data-icon="error">error</span>
+<div class="text-sm text-on-error-container">
+<h2 class="font-semibold" id="validation-summary-title">Please fix the following 2 errors:</h2>
+<ul class="mt-1.5 space-y-1 list-disc list-inside">
+<li>
+<a class="underline underline-offset-2 hover:text-error focus:outline-none focus:ring-2 focus:ring-secondary rounded" href="#employee-code">Employee Code must follow FAC-DEPT-000 format</a>
+</li>
+<li>
+<a class="underline underline-offset-2 hover:text-error focus:outline-none focus:ring-2 focus:ring-secondary rounded" href="#institutional-email">Email address is already registered</a>
+</li>
+</ul>
+</div>
+</div>
+<!-- Section 1: Identity & Department -->
+<section aria-labelledby="section-identity">
+<div class="pb-3 mb-5 border-b border-outline-variant/60 dark:border-outline/60">
+<h2 class="text-base font-headline font-bold text-on-surface dark:text-inverse-on-surface" id="section-identity">Identity &amp; Department</h2>
+<p class="text-xs text-on-surface-variant dark:text-surface-variant mt-0.5">Official institutional credentials and departmental assignment.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+<!-- Employee Code * -->
+<div>
+<label class="block text-sm font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5" for="employee-code">
+                    Employee Code <span aria-hidden="true" class="text-error">*</span>
+</label>
+<input aria-describedby="employee-code-helper employee-code-error" aria-invalid="true" class="w-full px-3 py-2 rounded-md border border-error bg-surface-container-lowest dark:bg-inverse-surface text-sm font-label text-on-surface dark:text-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="employee-code" name="employee_code" required="" type="text" value="FAC-CSE-01"/>
+<p class="mt-1.5 text-xs text-on-surface-variant dark:text-surface-variant" id="employee-code-helper">Format: <span class="font-label">FAC-DEPT-000</span></p>
+<p class="mt-1 text-xs font-medium text-error flex items-center gap-1" id="employee-code-error">
+<span class="material-symbols-outlined" data-icon="error" style="font-size: 14px;">error</span>
+<span>Employee Code must follow FAC-DEPT-000 format</span>
+</p>
+</div>
+<!-- Full Name * -->
+<div>
+<label class="block text-sm font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5" for="full-name">
+                    Full Name <span aria-hidden="true" class="text-error">*</span>
+</label>
+<input class="w-full px-3 py-2 rounded-md border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface text-sm text-on-surface dark:text-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="full-name" name="full_name" placeholder="e.g., Dr. Elena Rostova" required="" type="text" value="Dr. Elena Rostova"/>
+</div>
+<!-- Institutional Email * -->
+<div>
+<label class="block text-sm font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5" for="institutional-email">
+                    Institutional Email <span aria-hidden="true" class="text-error">*</span>
+</label>
+<input aria-describedby="institutional-email-error" aria-invalid="true" class="w-full px-3 py-2 rounded-md border border-error bg-surface-container-lowest dark:bg-inverse-surface text-sm text-on-surface dark:text-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="institutional-email" name="institutional_email" required="" type="email" value="e.rostova@university.edu"/>
+<p class="mt-1.5 text-xs font-medium text-error flex items-center gap-1" id="institutional-email-error">
+<span class="material-symbols-outlined" data-icon="error" style="font-size: 14px;">error</span>
+<span>Email address is already registered</span>
+</p>
+</div>
+<!-- Phone -->
+<div>
+<label class="block text-sm font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5" for="phone">
+                    Phone
+                  </label>
+<input class="w-full px-3 py-2 rounded-md border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface text-sm text-on-surface dark:text-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="phone" name="phone" placeholder="+1 (555) 234-5678" type="tel"/>
+</div>
+<!-- Department * -->
+<div>
+<label class="block text-sm font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5" for="department">
+                    Department <span aria-hidden="true" class="text-error">*</span>
+</label>
+<select class="w-full px-3 py-2 rounded-md border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface text-sm text-on-surface dark:text-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="department" name="department" required="">
+<option selected="" value="CSE">CSE — Computer Science &amp; Engineering</option>
+<option value="ECE">ECE — Electronics &amp; Communication</option>
+<option value="ME">ME — Mechanical Engineering</option>
+<option value="MATH">MATH — Mathematics</option>
+<option value="PHY">PHY — Physics</option>
+</select>
+</div>
+<!-- Designation * -->
+<div>
+<label class="block text-sm font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5" for="designation">
+                    Designation <span aria-hidden="true" class="text-error">*</span>
+</label>
+<select class="w-full px-3 py-2 rounded-md border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface text-sm text-on-surface dark:text-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="designation" name="designation" required="">
+<option value="Professor">Professor</option>
+<option selected="" value="Associate Professor">Associate Professor</option>
+<option value="Assistant Professor">Assistant Professor</option>
+</select>
+</div>
+<!-- Qualification * -->
+<div>
+<label class="block text-sm font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5" for="qualification">
+                    Qualification <span aria-hidden="true" class="text-error">*</span>
+</label>
+<input class="w-full px-3 py-2 rounded-md border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface text-sm text-on-surface dark:text-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="qualification" name="qualification" placeholder="e.g., Ph.D., M.Tech" required="" type="text" value="Ph.D."/>
+</div>
+<!-- Joining Date * -->
+<div>
+<label class="block text-sm font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5" for="joining-date">
+                    Joining Date <span aria-hidden="true" class="text-error">*</span>
+</label>
+<input class="w-full px-3 py-2 rounded-md border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface text-sm text-on-surface dark:text-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="joining-date" name="joining_date" required="" type="date" value="2025-08-01"/>
+</div>
+</div>
+</section>
+<!-- Section 2: Workload Capacity & Status -->
+<section aria-labelledby="section-workload">
+<div class="pb-3 mb-5 border-b border-outline-variant/60 dark:border-outline/60">
+<h2 class="text-base font-headline font-bold text-on-surface dark:text-inverse-on-surface" id="section-workload">Workload Capacity &amp; Status</h2>
+<p class="text-xs text-on-surface-variant dark:text-surface-variant mt-0.5">Define weekly teaching hour limits and active roster availability.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+<!-- Max Weekly Hours * -->
+<div>
+<label class="block text-sm font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5" for="max-weekly-hours">
+                    Max Weekly Hours <span aria-hidden="true" class="text-error">*</span>
+</label>
+<div class="relative">
+<input aria-describedby="max-weekly-hours-helper" class="w-full px-3 py-2 pr-16 rounded-md border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface text-sm font-label tabular-nums text-on-surface dark:text-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="max-weekly-hours" max="40" min="1" name="max_weekly_hours" required="" type="number" value="18"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-label text-on-surface-variant dark:text-surface-variant pointer-events-none">hrs/wk</span>
+</div>
+<p class="mt-1.5 text-xs text-on-surface-variant dark:text-surface-variant" id="max-weekly-hours-helper">Allowed range: 1–40 hrs/wk</p>
+</div>
+<!-- Status * -->
+<div>
+<span class="block text-sm font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5">
+                    Status <span aria-hidden="true" class="text-error">*</span>
+</span>
+<div aria-label="Faculty Status" class="inline-flex rounded-lg border border-outline-variant dark:border-outline bg-surface-container-low dark:bg-surface-variant/10 p-1 gap-1" role="radiogroup">
+<label class="cursor-pointer">
+<input checked="" class="sr-only peer" name="status" type="radio" value="ACTIVE"/>
+<span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md text-xs font-semibold transition-colors peer-checked:bg-primary-container peer-checked:text-on-primary text-on-surface-variant dark:text-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>
+                        ACTIVE
+                      </span>
+</label>
+<label class="cursor-pointer">
+<input class="sr-only peer" name="status" type="radio" value="INACTIVE"/>
+<span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md text-xs font-semibold transition-colors peer-checked:bg-primary-container peer-checked:text-on-primary text-on-surface-variant dark:text-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                        INACTIVE
+                      </span>
+</label>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Sticky Card Footer -->
+<div class="sticky bottom-0 px-6 py-4 bg-surface-container-low dark:bg-surface-variant/10 border-t border-outline-variant dark:border-outline flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface text-sm font-semibold text-on-surface dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-variant/20 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" type="button">
+              Cancel
+            </button>
+<button class="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-primary-container text-on-primary text-sm font-semibold hover:bg-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" type="submit">
+<span class="material-symbols-outlined" data-icon="save" style="font-size: 18px;">save</span>
+<span>Save Faculty</span>
+</button>
+</div>
+</form>
+</main>
+</div>
+</div>
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        htmlEl.classList.toggle('light');
+      });
+    }
+  </script>
+</body></html>

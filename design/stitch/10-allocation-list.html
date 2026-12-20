@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Allocations — Faculty Workload Management System</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#95f8a7",
+            "error-container": "#ffdad6",
+            "primary-container": "#1e3a5f",
+            "surface-container-highest": "#e0e3e5",
+            "surface-dim": "#d8dadc",
+            "secondary": "#0051d5",
+            "surface-container": "#eceef0",
+            "on-tertiary-fixed": "#00210a",
+            "on-error": "#ffffff",
+            "secondary-container": "#316bf3",
+            "outline": "#74777f",
+            "surface-tint": "#455f87",
+            "surface-bright": "#f7f9fb",
+            "tertiary": "#002b0f",
+            "inverse-on-surface": "#eff1f3",
+            "on-primary": "#ffffff",
+            "on-surface": "#191c1e",
+            "surface": "#f7f9fb",
+            "on-secondary-fixed": "#00174b",
+            "inverse-surface": "#2d3133",
+            "on-primary-fixed-variant": "#2d486d",
+            "surface-variant": "#e0e3e5",
+            "on-surface-variant": "#43474e",
+            "on-secondary-container": "#fefcff",
+            "inverse-primary": "#adc8f5",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#001c3b",
+            "secondary-fixed": "#dbe1ff",
+            "primary-fixed-dim": "#adc8f5",
+            "secondary-fixed-dim": "#b4c5ff",
+            "on-tertiary-container": "#55b66c",
+            "outline-variant": "#c4c6cf",
+            "surface-container-low": "#f2f4f6",
+            "on-primary-container": "#8aa4cf",
+            "on-tertiary": "#ffffff",
+            "on-background": "#191c1e",
+            "primary-fixed": "#d5e3ff",
+            "surface-container-high": "#e6e8ea",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#003ea8",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#79db8d",
+            "on-tertiary-fixed-variant": "#005323",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#00431b",
+            "primary": "#022448",
+            "background": "#f7f9fb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Persistent Left Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-primary dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-none z-30">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pb-6 mb-4 border-b border-primary-container dark:border-outline">
+<div class="w-9 h-9 rounded-lg bg-primary-container dark:bg-surface-variant flex items-center justify-center shrink-0">
+<img alt="Institution Crest" class="w-6 h-6 object-contain rounded" data-alt="A minimalist geometric university crest emblem in crisp white and institutional navy, featuring an open book and architectural column motif, clean flat vector style on a dark navy background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIqsyhEdI2UUkopyZw0iEfIUsNlucZFtEAhf04c1Sy0ccpyrOKu5K4E_Hdm74e1Mv0afqcHOjV1Dgyj52qGaghHkoW3BPdHCnj6BsQMVqG-ofN0Hikkgi0-YlzDQeYQzc_fZJr17uNMKZd5oL9viJIAWUTl9xF6b4uvXIFAqXFt7EnSBzvuIm-lJ1zwFCbpcaQ6tlXiBAKP_uI443514uJFerVj17_zRuc9M5E00iAU5ASojAw2OCMA7ekl0rd5Q"/>
+</div>
+<div class="min-w-0">
+<div class="text-lg font-headline font-bold text-on-primary dark:text-inverse-on-surface leading-tight truncate">Faculty Workload</div>
+<div class="text-xs text-on-primary-container dark:text-on-surface-variant truncate">Admin Console</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span>Departments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Faculty</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Subjects</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm bg-primary-container dark:bg-surface-variant text-on-primary dark:text-inverse-primary font-bold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind" style="font-variation-settings: 'FILL' 1;">assignment_ind</span>
+<span>Allocations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span>Workload Reports</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="pt-4 border-t border-primary-container dark:border-outline px-2">
+<div class="text-xs text-on-primary-container dark:text-on-surface-variant">
+<div class="font-medium text-on-primary dark:text-inverse-on-surface">Academic Term</div>
+<div class="font-label mt-0.5">Fall / Odd Semester</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Shell Wrapper -->
+<div class="pl-64 min-h-screen flex flex-col">
+<!-- Sticky Top Bar -->
+<header class="sticky top-0 w-full bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-none z-20">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<!-- Left: Academic Year Pill -->
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-base font-label font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+            AY 2025-2026
+          </span>
+</div>
+<!-- Right: Theme Toggle & Admin Chip -->
+<div class="flex items-center gap-4">
+<button aria-label="Toggle Light/Dark Mode" class="p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" id="themeToggle" type="button">
+<span class="material-symbols-outlined" data-icon="contrast">contrast</span>
+</button>
+<div class="flex items-center gap-2.5 pl-3 border-l border-outline-variant dark:border-outline">
+<img alt="Academic Dean" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Professional headshot portrait of an Academic Dean in formal navy blazer against a clean light neutral studio background, natural soft lighting, crisp corporate academic photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYlLGgD4bdu3ccB7it4uaUumu31Gqcjs9DzMosp4piZn5JZwNhQhIjKcaQhga3EKxaW3Z6eUWoopWEvDZqYOlWZeJkU6dQ7u2k2NKkzaAMCKStL61WNmsvOKbHxq6thqTivYgYPTff7PJBLb8DkaLg_XBxVV53Da0isfxEf3oODd4CfVcYz2ZShGK6rRpa5War89JBiHlNUAzLWbJBDVKvFayxSH21TS5qzIGleoKitbxWjB2DmpMLZ1H7XaSABw"/>
+<div class="text-sm leading-tight">
+<div class="font-semibold text-on-surface dark:text-inverse-on-surface">Dr. R. Vance</div>
+<div class="text-xs text-on-surface-variant dark:text-surface-variant">Academic Dean</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-6 space-y-6">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-on-surface-variant">
+<a class="hover:text-secondary transition-colors" href="#">Home</a>
+<span>/</span>
+<span class="font-semibold text-on-surface">Allocations</span>
+</nav>
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-2xl font-headline font-bold text-on-surface tracking-tight">Course Allocations</h1>
+<p class="text-sm text-on-surface-variant mt-1">Review, reassign, or remove faculty course assignments across academic years.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary text-sm font-semibold hover:bg-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary shrink-0" onclick="openAssignModal()" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M12 4.5v15m7.5-7.5h-15" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>+ Assign Subject</span>
+</button>
+</div>
+<!-- Filter Toolbar Card -->
+<section aria-label="Allocation Filters" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
+<!-- Search Input -->
+<div class="lg:col-span-4 relative">
+<svg aria-hidden="true" class="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<input class="w-full pl-9 pr-3 py-2 text-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary" id="searchInput" placeholder="Search faculty or subject..." type="text"/>
+</div>
+<!-- Academic Year Dropdown -->
+<div class="lg:col-span-2">
+<select aria-label="Academic Year" class="w-full px-3 py-2 text-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary" id="yearFilter">
+<option selected="" value="2025-2026">2025-2026</option>
+<option value="2024-2025">2024-2025</option>
+<option value="2023-2024">2023-2024</option>
+</select>
+</div>
+<!-- Department Dropdown -->
+<div class="lg:col-span-2">
+<select aria-label="Department" class="w-full px-3 py-2 text-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary" id="deptFilter">
+<option selected="" value="ALL">All Departments</option>
+<option value="CSE">CSE</option>
+<option value="ECE">ECE</option>
+<option value="ME">ME</option>
+<option value="MATH">MATH</option>
+</select>
+</div>
+<!-- Faculty Dropdown -->
+<div class="lg:col-span-3">
+<select aria-label="Faculty" class="w-full px-3 py-2 text-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary" id="facultyFilter">
+<option selected="" value="ALL">All Faculty</option>
+<option value="Dr. Ananya Sharma">Dr. Ananya Sharma</option>
+<option value="Prof. Vikram Mehta">Prof. Vikram Mehta</option>
+<option value="Dr. Elena Rostova">Dr. Elena Rostova</option>
+<option value="Prof. Marcus Chen">Prof. Marcus Chen</option>
+<option value="Dr. Priya Nair">Dr. Priya Nair</option>
+</select>
+</div>
+<!-- Reset Button -->
+<div class="lg:col-span-1 flex justify-end">
+<button class="w-full lg:w-auto px-3 py-2 text-sm font-medium text-on-surface-variant bg-surface-container-low hover:bg-surface-container border border-outline-variant rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" id="resetFilters" type="button">
+              Reset
+            </button>
+</div>
+</div>
+</section>
+<!-- Data Table Card -->
+<section aria-label="Course Allocations Table" class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant text-xs font-semibold text-on-surface-variant uppercase tracking-wider">
+<th class="px-4 py-3.5 cursor-pointer hover:text-on-surface select-none" scope="col">
+<div class="flex items-center gap-1">
+<span>Subject</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+</th>
+<th class="px-4 py-3.5 cursor-pointer hover:text-on-surface select-none" scope="col">
+<div class="flex items-center gap-1">
+<span>Department</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+</th>
+<th class="px-4 py-3.5 cursor-pointer hover:text-on-surface select-none" scope="col">
+<div class="flex items-center gap-1">
+<span>L-T-P / Hrs</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+</th>
+<th class="px-4 py-3.5 cursor-pointer hover:text-on-surface select-none" scope="col">
+<div class="flex items-center gap-1">
+<span>Assigned Faculty</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+</th>
+<th class="px-4 py-3.5" scope="col">Academic Year</th>
+<th class="px-4 py-3.5 cursor-pointer hover:text-on-surface select-none" scope="col">
+<div class="flex items-center gap-1">
+<span>Allocated On</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+</th>
+<th class="px-4 py-3.5 text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-sm" id="allocationTableBody">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-dept="CSE" data-faculty="Dr. Ananya Sharma">
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-2">
+<span class="font-label text-xs font-semibold text-secondary bg-secondary-fixed/60 px-1.5 py-0.5 rounded">CS301</span>
+<span class="font-semibold text-on-surface">Data Structures &amp; Algorithms</span>
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant">Section A</span>
+</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed-variant">CSE</span>
+</td>
+<td class="px-4 py-3.5 font-label text-xs tabular-nums text-on-surface">3-1-0 | 4 hrs</td>
+<td class="px-4 py-3.5">
+<div class="font-medium text-on-surface">Dr. Ananya Sharma</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label text-xs text-on-surface-variant">FAC-CSE-003</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-label font-medium bg-tertiary-fixed text-on-tertiary-fixed-variant">85%</span>
+</div>
+</td>
+<td class="px-4 py-3.5 font-label text-xs text-on-surface-variant">2025-2026</td>
+<td class="px-4 py-3.5 text-xs text-on-surface-variant tabular-nums">14 Aug 2025</td>
+<td class="px-4 py-3.5 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1.5 text-xs font-medium text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="openReassignModal('CS301 Data Structures &amp; Algorithms')" type="button">Reassign</button>
+<button aria-label="Remove allocation" class="p-1.5 text-error bg-surface-container-lowest border border-error/30 rounded-lg hover:bg-error-container transition-colors focus:outline-none focus:ring-2 focus:ring-error" onclick="openDeleteModal('CS301 Data Structures &amp; Algorithms')" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-dept="CSE" data-faculty="Prof. Vikram Mehta">
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-2">
+<span class="font-label text-xs font-semibold text-secondary bg-secondary-fixed/60 px-1.5 py-0.5 rounded">CS402</span>
+<span class="font-semibold text-on-surface">Distributed Systems</span>
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant">Section B</span>
+</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed-variant">CSE</span>
+</td>
+<td class="px-4 py-3.5 font-label text-xs tabular-nums text-on-surface">3-0-2 | 5 hrs</td>
+<td class="px-4 py-3.5">
+<div class="font-medium text-on-surface">Prof. Vikram Mehta</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label text-xs text-on-surface-variant">FAC-CSE-011</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-label font-medium bg-error-container text-on-error-container">108%</span>
+</div>
+</td>
+<td class="px-4 py-3.5 font-label text-xs text-on-surface-variant">2025-2026</td>
+<td class="px-4 py-3.5 text-xs text-on-surface-variant tabular-nums">15 Aug 2025</td>
+<td class="px-4 py-3.5 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1.5 text-xs font-medium text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="openReassignModal('CS402 Distributed Systems')" type="button">Reassign</button>
+<button aria-label="Remove allocation" class="p-1.5 text-error bg-surface-container-lowest border border-error/30 rounded-lg hover:bg-error-container transition-colors focus:outline-none focus:ring-2 focus:ring-error" onclick="openDeleteModal('CS402 Distributed Systems')" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-dept="ECE" data-faculty="Dr. Elena Rostova">
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-2">
+<span class="font-label text-xs font-semibold text-secondary bg-secondary-fixed/60 px-1.5 py-0.5 rounded">EC204</span>
+<span class="font-semibold text-on-surface">Digital Signal Processing</span>
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant">Section A</span>
+</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-primary-fixed text-on-primary-fixed-variant">ECE</span>
+</td>
+<td class="px-4 py-3.5 font-label text-xs tabular-nums text-on-surface">3-1-0 | 4 hrs</td>
+<td class="px-4 py-3.5">
+<div class="font-medium text-on-surface">Dr. Elena Rostova</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label text-xs text-on-surface-variant">FAC-ECE-007</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-label font-medium bg-tertiary-fixed text-on-tertiary-fixed-variant">78%</span>
+</div>
+</td>
+<td class="px-4 py-3.5 font-label text-xs text-on-surface-variant">2025-2026</td>
+<td class="px-4 py-3.5 text-xs text-on-surface-variant tabular-nums">16 Aug 2025</td>
+<td class="px-4 py-3.5 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1.5 text-xs font-medium text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="openReassignModal('EC204 Digital Signal Processing')" type="button">Reassign</button>
+<button aria-label="Remove allocation" class="p-1.5 text-error bg-surface-container-lowest border border-error/30 rounded-lg hover:bg-error-container transition-colors focus:outline-none focus:ring-2 focus:ring-error" onclick="openDeleteModal('EC204 Digital Signal Processing')" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-dept="ME" data-faculty="Prof. Marcus Chen">
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-2">
+<span class="font-label text-xs font-semibold text-secondary bg-secondary-fixed/60 px-1.5 py-0.5 rounded">ME310</span>
+<span class="font-semibold text-on-surface">Thermodynamics &amp; Heat Transfer</span>
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant">Section A</span>
+</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-surface-container-high text-on-surface">ME</span>
+</td>
+<td class="px-4 py-3.5 font-label text-xs tabular-nums text-on-surface">3-0-0 | 3 hrs</td>
+<td class="px-4 py-3.5">
+<div class="font-medium text-on-surface">Prof. Marcus Chen</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label text-xs text-on-surface-variant">FAC-ME-004</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-label font-medium bg-secondary-fixed text-on-secondary-fixed-variant">62%</span>
+</div>
+</td>
+<td class="px-4 py-3.5 font-label text-xs text-on-surface-variant">2025-2026</td>
+<td class="px-4 py-3.5 text-xs text-on-surface-variant tabular-nums">18 Aug 2025</td>
+<td class="px-4 py-3.5 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1.5 text-xs font-medium text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="openReassignModal('ME310 Thermodynamics &amp; Heat Transfer')" type="button">Reassign</button>
+<button aria-label="Remove allocation" class="p-1.5 text-error bg-surface-container-lowest border border-error/30 rounded-lg hover:bg-error-container transition-colors focus:outline-none focus:ring-2 focus:ring-error" onclick="openDeleteModal('ME310 Thermodynamics &amp; Heat Transfer')" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-dept="MATH" data-faculty="Dr. Priya Nair">
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-2">
+<span class="font-label text-xs font-semibold text-secondary bg-secondary-fixed/60 px-1.5 py-0.5 rounded">MA201</span>
+<span class="font-semibold text-on-surface">Linear Algebra &amp; Calculus</span>
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant">Section C</span>
+</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed-variant">MATH</span>
+</td>
+<td class="px-4 py-3.5 font-label text-xs tabular-nums text-on-surface">3-1-0 | 4 hrs</td>
+<td class="px-4 py-3.5">
+<div class="font-medium text-on-surface">Dr. Priya Nair</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label text-xs text-on-surface-variant">FAC-MAT-002</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-label font-medium bg-tertiary-fixed text-on-tertiary-fixed-variant">90%</span>
+</div>
+</td>
+<td class="px-4 py-3.5 font-label text-xs text-on-surface-variant">2025-2026</td>
+<td class="px-4 py-3.5 text-xs text-on-surface-variant tabular-nums">19 Aug 2025</td>
+<td class="px-4 py-3.5 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1.5 text-xs font-medium text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="openReassignModal('MA201 Linear Algebra &amp; Calculus')" type="button">Reassign</button>
+<button aria-label="Remove allocation" class="p-1.5 text-error bg-surface-container-lowest border border-error/30 rounded-lg hover:bg-error-container transition-colors focus:outline-none focus:ring-2 focus:ring-error" onclick="openDeleteModal('MA201 Linear Algebra &amp; Calculus')" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-dept="CSE" data-faculty="Dr. Ananya Sharma">
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-2">
+<span class="font-label text-xs font-semibold text-secondary bg-secondary-fixed/60 px-1.5 py-0.5 rounded">CS305</span>
+<span class="font-semibold text-on-surface">Database Management Systems</span>
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant">Section A</span>
+</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed-variant">CSE</span>
+</td>
+<td class="px-4 py-3.5 font-label text-xs tabular-nums text-on-surface">3-0-2 | 5 hrs</td>
+<td class="px-4 py-3.5">
+<div class="font-medium text-on-surface">Dr. Ananya Sharma</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label text-xs text-on-surface-variant">FAC-CSE-003</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-label font-medium bg-tertiary-fixed text-on-tertiary-fixed-variant">85%</span>
+</div>
+</td>
+<td class="px-4 py-3.5 font-label text-xs text-on-surface-variant">2025-2026</td>
+<td class="px-4 py-3.5 text-xs text-on-surface-variant tabular-nums">20 Aug 2025</td>
+<td class="px-4 py-3.5 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1.5 text-xs font-medium text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="openReassignModal('CS305 Database Management Systems')" type="button">Reassign</button>
+<button aria-label="Remove allocation" class="p-1.5 text-error bg-surface-container-lowest border border-error/30 rounded-lg hover:bg-error-container transition-colors focus:outline-none focus:ring-2 focus:ring-error" onclick="openDeleteModal('CS305 Database Management Systems')" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-dept="ECE" data-faculty="Dr. Elena Rostova">
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-2">
+<span class="font-label text-xs font-semibold text-secondary bg-secondary-fixed/60 px-1.5 py-0.5 rounded">EC308</span>
+<span class="font-semibold text-on-surface">VLSI Design &amp; Verification</span>
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant">Section B</span>
+</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-primary-fixed text-on-primary-fixed-variant">ECE</span>
+</td>
+<td class="px-4 py-3.5 font-label text-xs tabular-nums text-on-surface">3-0-2 | 5 hrs</td>
+<td class="px-4 py-3.5">
+<div class="font-medium text-on-surface">Dr. Elena Rostova</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label text-xs text-on-surface-variant">FAC-ECE-007</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-label font-medium bg-tertiary-fixed text-on-tertiary-fixed-variant">78%</span>
+</div>
+</td>
+<td class="px-4 py-3.5 font-label text-xs text-on-surface-variant">2025-2026</td>
+<td class="px-4 py-3.5 text-xs text-on-surface-variant tabular-nums">21 Aug 2025</td>
+<td class="px-4 py-3.5 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1.5 text-xs font-medium text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="openReassignModal('EC308 VLSI Design &amp; Verification')" type="button">Reassign</button>
+<button aria-label="Remove allocation" class="p-1.5 text-error bg-surface-container-lowest border border-error/30 rounded-lg hover:bg-error-container transition-colors focus:outline-none focus:ring-2 focus:ring-error" onclick="openDeleteModal('EC308 VLSI Design &amp; Verification')" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 8 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-dept="ME" data-faculty="Prof. Marcus Chen">
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-2">
+<span class="font-label text-xs font-semibold text-secondary bg-secondary-fixed/60 px-1.5 py-0.5 rounded">ME205</span>
+<span class="font-semibold text-on-surface">Fluid Mechanics</span>
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant">Section A</span>
+</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-surface-container-high text-on-surface">ME</span>
+</td>
+<td class="px-4 py-3.5 font-label text-xs tabular-nums text-on-surface">3-1-0 | 4 hrs</td>
+<td class="px-4 py-3.5">
+<div class="font-medium text-on-surface">Prof. Marcus Chen</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label text-xs text-on-surface-variant">FAC-ME-004</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-label font-medium bg-secondary-fixed text-on-secondary-fixed-variant">62%</span>
+</div>
+</td>
+<td class="px-4 py-3.5 font-label text-xs text-on-surface-variant">2025-2026</td>
+<td class="px-4 py-3.5 text-xs text-on-surface-variant tabular-nums">22 Aug 2025</td>
+<td class="px-4 py-3.5 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1.5 text-xs font-medium text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="openReassignModal('ME205 Fluid Mechanics')" type="button">Reassign</button>
+<button aria-label="Remove allocation" class="p-1.5 text-error bg-surface-container-lowest border border-error/30 rounded-lg hover:bg-error-container transition-colors focus:outline-none focus:ring-2 focus:ring-error" onclick="openDeleteModal('ME205 Fluid Mechanics')" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 9 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-dept="MATH" data-faculty="Dr. Priya Nair">
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-2">
+<span class="font-label text-xs font-semibold text-secondary bg-secondary-fixed/60 px-1.5 py-0.5 rounded">MA304</span>
+<span class="font-semibold text-on-surface">Probability &amp; Stochastic Processes</span>
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant">Section A</span>
+</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed-variant">MATH</span>
+</td>
+<td class="px-4 py-3.5 font-label text-xs tabular-nums text-on-surface">3-0-0 | 3 hrs</td>
+<td class="px-4 py-3.5">
+<div class="font-medium text-on-surface">Dr. Priya Nair</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label text-xs text-on-surface-variant">FAC-MAT-002</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-label font-medium bg-tertiary-fixed text-on-tertiary-fixed-variant">90%</span>
+</div>
+</td>
+<td class="px-4 py-3.5 font-label text-xs text-on-surface-variant">2025-2026</td>
+<td class="px-4 py-3.5 text-xs text-on-surface-variant tabular-nums">24 Aug 2025</td>
+<td class="px-4 py-3.5 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1.5 text-xs font-medium text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="openReassignModal('MA304 Probability &amp; Stochastic Processes')" type="button">Reassign</button>
+<button aria-label="Remove allocation" class="p-1.5 text-error bg-surface-container-lowest border border-error/30 rounded-lg hover:bg-error-container transition-colors focus:outline-none focus:ring-2 focus:ring-error" onclick="openDeleteModal('MA304 Probability &amp; Stochastic Processes')" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 10 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-dept="CSE" data-faculty="Prof. Vikram Mehta">
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-2">
+<span class="font-label text-xs font-semibold text-secondary bg-secondary-fixed/60 px-1.5 py-0.5 rounded">CS410</span>
+<span class="font-semibold text-on-surface">Compiler Design</span>
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant">Section A</span>
+</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed-variant">CSE</span>
+</td>
+<td class="px-4 py-3.5 font-label text-xs tabular-nums text-on-surface">3-1-0 | 4 hrs</td>
+<td class="px-4 py-3.5">
+<div class="font-medium text-on-surface">Prof. Vikram Mehta</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label text-xs text-on-surface-variant">FAC-CSE-011</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-label font-medium bg-error-container text-on-error-container">108%</span>
+</div>
+</td>
+<td class="px-4 py-3.5 font-label text-xs text-on-surface-variant">2025-2026</td>
+<td class="px-4 py-3.5 text-xs text-on-surface-variant tabular-nums">25 Aug 2025</td>
+<td class="px-4 py-3.5 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1.5 text-xs font-medium text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" onclick="openReassignModal('CS410 Compiler Design')" type="button">Reassign</button>
+<button aria-label="Remove allocation" class="p-1.5 text-error bg-surface-container-lowest border border-error/30 rounded-lg hover:bg-error-container transition-colors focus:outline-none focus:ring-2 focus:ring-error" onclick="openDeleteModal('CS410 Compiler Design')" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 py-3.5 bg-surface-container-lowest border-t border-outline-variant text-xs text-on-surface-variant">
+<div class="tabular-nums">Showing <span class="font-semibold text-on-surface">1-10</span> of <span class="font-semibold text-on-surface">20</span> allocations</div>
+<div class="inline-flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant opacity-50 cursor-not-allowed" disabled="" type="button">Previous</button>
+<button aria-current="page" class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-semibold" type="button">1</button>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors" type="button">2</button>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors" type="button">Next</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Confirmation Modal for Remove -->
+<div aria-labelledby="deleteModalTitle" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-primary/40 backdrop-blur-xs p-4" id="deleteModal" role="dialog">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl max-w-md w-full p-6 space-y-4">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-error-container text-error flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><path d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+<div>
+<h2 class="text-base font-headline font-bold text-on-surface" id="deleteModalTitle">Remove Course Allocation</h2>
+<p class="text-sm text-on-surface-variant mt-1">Are you sure you want to remove <span class="font-semibold text-on-surface" id="deleteCourseName"></span>? This will immediately reduce the assigned faculty's workload hours.</p>
+</div>
+</div>
+<div class="flex justify-end gap-2 pt-2">
+<button class="px-4 py-2 text-sm font-medium text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg hover:bg-surface-container" onclick="closeDeleteModal()" type="button">Cancel</button>
+<button class="px-4 py-2 text-sm font-semibold text-on-error bg-error rounded-lg hover:opacity-90" onclick="closeDeleteModal()" type="button">Remove Allocation</button>
+</div>
+</div>
+</div>
+<script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Live Filter Logic
+    const searchInput = document.getElementById('searchInput');
+    const deptFilter = document.getElementById('deptFilter');
+    const facultyFilter = document.getElementById('facultyFilter');
+    const resetBtn = document.getElementById('resetFilters');
+    const rows = document.querySelectorAll('#allocationTableBody tr');
+
+    function filterTable() {
+      const query = searchInput.value.toLowerCase().trim();
+      const dept = deptFilter.value;
+      const faculty = facultyFilter.value;
+
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const rowDept = row.getAttribute('data-dept');
+        const rowFaculty = row.getAttribute('data-faculty');
+
+        const matchesSearch = !query || text.includes(query);
+        const matchesDept = dept === 'ALL' || rowDept === dept;
+        const matchesFaculty = faculty === 'ALL' || rowFaculty === faculty;
+
+        row.style.display = (matchesSearch && matchesDept && matchesFaculty) ? '' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterTable);
+    deptFilter.addEventListener('change', filterTable);
+    facultyFilter.addEventListener('change', filterTable);
+
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      deptFilter.value = 'ALL';
+      facultyFilter.value = 'ALL';
+      filterTable();
+    });
+
+    // Modal Controls
+    const deleteModal = document.getElementById('deleteModal');
+    const deleteCourseName = document.getElementById('deleteCourseName');
+
+    function openDeleteModal(courseName) {
+      deleteCourseName.textContent = courseName;
+      deleteModal.classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      deleteModal.classList.add('hidden');
+    }
+
+    function openReassignModal(courseName) {
+      alert('Reassign faculty for: ' + courseName);
+    }
+
+    function openAssignModal() {
+      alert('Open Assign Subject modal for AY 2025-2026');
+    }
+  </script>
+</body></html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Guided Subject Allocation — Faculty Workload Management System</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#c4c6cf",
+            "primary-fixed": "#d5e3ff",
+            "tertiary": "#002b0f",
+            "on-primary-fixed": "#001c3b",
+            "tertiary-fixed-dim": "#79db8d",
+            "surface-container": "#eceef0",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#55b66c",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#43474e",
+            "on-primary-fixed-variant": "#2d486d",
+            "on-primary-container": "#8aa4cf",
+            "surface": "#f7f9fb",
+            "outline": "#74777f",
+            "tertiary-container": "#00431b",
+            "background": "#f7f9fb",
+            "primary-container": "#1e3a5f",
+            "error-container": "#ffdad6",
+            "surface-variant": "#e0e3e5",
+            "secondary-container": "#316bf3",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#b4c5ff",
+            "on-secondary-container": "#fefcff",
+            "secondary": "#0051d5",
+            "secondary-fixed": "#dbe1ff",
+            "on-tertiary-fixed-variant": "#005323",
+            "on-error-container": "#93000a",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#00174b",
+            "on-tertiary-fixed": "#00210a",
+            "surface-dim": "#d8dadc",
+            "on-secondary-fixed-variant": "#003ea8",
+            "surface-container-highest": "#e0e3e5",
+            "primary-fixed-dim": "#adc8f5",
+            "surface-bright": "#f7f9fb",
+            "tertiary-fixed": "#95f8a7",
+            "inverse-on-surface": "#eff1f3",
+            "on-background": "#191c1e",
+            "surface-container-low": "#f2f4f6",
+            "inverse-surface": "#2d3133",
+            "on-surface": "#191c1e",
+            "surface-tint": "#455f87",
+            "primary": "#022448",
+            "on-primary": "#ffffff",
+            "inverse-primary": "#adc8f5",
+            "surface-container-high": "#e6e8ea"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-background dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface font-body antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-primary dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-none z-30 hidden md:block">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center border border-on-primary-container/30 shrink-0">
+<img alt="Institution Crest" class="w-6 h-6 object-contain rounded" data-alt="A minimalist institutional academic crest emblem in crisp white and deep navy blue, featuring a geometric shield and open book motif, flat vector style on a solid dark navy background, representing higher education precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaqhUk572OXrvezX0gp1LZMgzK15EhFE3FtE1QhwbcBquZ3vq9xSPL6mYk6cpFzotAJj-SMH6C7I1lpxXgmlegkZVs150zXdS77VyaBRcp2MzAG-eGCobz7zbc1PjTBCuwIsX-Q_FRjA76r2qGinT4g3y-9aJ2i4hulsQz-UFDs1I-CIt8KfWKJwk8_PGOK7t5UPthUJDqdss8xypxsah4GUrdWYEO4wnp5PjLH9aj6DGUlyApybsIa-k-sRx4TA"/>
+</div>
+<div class="min-w-0">
+<div class="text-lg font-headline font-bold text-on-primary dark:text-inverse-on-surface tracking-tight leading-tight truncate">Faculty Workload</div>
+<div class="text-xs text-on-primary-container dark:text-surface-variant font-medium truncate">Admin Console</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span>Departments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Faculty</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Subjects</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm bg-primary-container/90 text-on-primary dark:text-inverse-primary font-bold transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" href="#">
+<span class="material-symbols-outlined">assignment_ind</span>
+<span>Allocations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span>Workload Reports</span>
+</a>
+</nav>
+</div>
+<!-- Footer Policy Note -->
+<div class="px-3 py-3 rounded-lg bg-primary-container/60 border border-on-primary-container/20">
+<div class="text-xs font-semibold text-on-primary">Institutional Policy</div>
+<div class="text-xs text-on-primary-container mt-0.5 leading-relaxed">Max load cap enforced at 14 hrs/wk per faculty.</div>
+</div>
+</div>
+</aside>
+<!-- Main Shell Wrapper -->
+<div class="md:pl-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-none z-20 h-[60px] flex items-center">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<!-- Left: Academic Year Pill -->
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-label font-semibold bg-primary-fixed text-on-primary-fixed border border-primary-fixed-dim">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            AY 2025-2026
+          </span>
+</div>
+<!-- Right: Theme Toggle & Admin Chip -->
+<div class="flex items-center gap-3">
+<button aria-label="Toggle Light or Dark Mode" class="p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" id="theme-toggle" type="button">
+<span class="material-symbols-outlined">contrast</span>
+</button>
+<div class="h-5 w-px bg-outline-variant dark:bg-outline"></div>
+<div class="flex items-center gap-2.5 pl-1">
+<img alt="Academic Dean" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Professional headshot portrait of an academic dean in formal attire, neutral slate background, crisp studio lighting, Swiss corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB485jXMzqAtG-5kXHZjbaJdXjVCnvh7mmbBAGKgoEQyuTz0pUgmA3QLFEKVQRT7WhvvoTfJirZZvrqA7qyk4rKa5Bi0CsWmDVdwTcAhl2g9MvuiBLTT8YGTxajeoW4duRVJtKnEZLaR9FU4uWrbCTE33ES0AGuP74pano8oO3Uk6EAoCSZBV-6VCtgHXmb6qItknkfZ-ideFaew_RcmgPMRq7THJbvoEJR_kM9UlD2K9c3PPldw2N37V5cSZAL0w"/>
+<div class="hidden sm:block text-left">
+<div class="text-xs font-semibold text-on-surface dark:text-inverse-on-surface leading-tight">Dr. R. Subramanian</div>
+<div class="text-[11px] text-on-surface-variant dark:text-surface-variant leading-tight">Academic Dean</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-6 py-6 space-y-6">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-on-surface-variant dark:text-surface-variant">
+<a class="hover:text-secondary transition-colors" href="#">Home</a>
+<span>/</span>
+<a class="hover:text-secondary transition-colors" href="#">Allocations</a>
+<span>/</span>
+<span class="text-on-surface dark:text-inverse-on-surface font-semibold">Assign Subject</span>
+</nav>
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-2xl font-headline font-bold text-on-surface dark:text-inverse-on-surface tracking-tight">Guided Subject Allocation</h1>
+<p class="text-sm text-on-surface-variant dark:text-surface-variant mt-1">Assign courses step-by-step with real-time faculty capacity checks.</p>
+</div>
+<div class="shrink-0">
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-surface-container-lowest dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface border border-outline-variant dark:border-outline hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" href="#">
+<svg class="w-4 h-4 text-on-surface-variant" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M4 6h16M4 10h16M4 14h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+            View All Allocations
+          </a>
+</div>
+</div>
+<!-- Horizontal 4-Step Progress Stepper Bar -->
+<div class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-xl p-4">
+<ol class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+<!-- Step 1: Completed -->
+<li class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low dark:bg-surface-variant/20">
+<span class="w-7 h-7 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+<div class="min-w-0">
+<div class="text-xs font-semibold text-on-surface dark:text-inverse-on-surface truncate">1. Academic Year</div>
+<div class="text-[11px] font-label text-on-surface-variant truncate">2025-2026</div>
+</div>
+</li>
+<!-- Step 2: Completed -->
+<li class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low dark:bg-surface-variant/20">
+<span class="w-7 h-7 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+<div class="min-w-0">
+<div class="text-xs font-semibold text-on-surface dark:text-inverse-on-surface truncate">2. Department</div>
+<div class="text-[11px] font-label text-on-surface-variant truncate">CSE</div>
+</div>
+</li>
+<!-- Step 3: Completed -->
+<li class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low dark:bg-surface-variant/20">
+<span class="w-7 h-7 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+<div class="min-w-0">
+<div class="text-xs font-semibold text-on-surface dark:text-inverse-on-surface truncate">3. Select Faculty</div>
+<div class="text-[11px] text-on-surface-variant truncate">Dr. Arvind Kulkarni</div>
+</div>
+</li>
+<!-- Step 4: Active -->
+<li class="flex items-center gap-3 p-2.5 rounded-lg bg-primary-fixed/60 border border-secondary/40">
+<span class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-xs font-label font-bold shrink-0">
+              4
+            </span>
+<div class="min-w-0">
+<div class="text-xs font-bold text-on-primary-fixed truncate">4. Choose Subject &amp; Section</div>
+<div class="text-[11px] text-secondary font-medium truncate">In Progress</div>
+</div>
+</li>
+</ol>
+</div>
+<!-- Main 12-Column Split Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left 7-Column Guided Selection Card -->
+<section class="lg:col-span-7 bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-xl p-6 space-y-6">
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-4">
+<h2 class="text-base font-headline font-bold text-on-surface dark:text-inverse-on-surface">Allocation Parameters</h2>
+<span class="text-xs font-label text-on-surface-variant">Step 4 of 4</span>
+</div>
+<!-- Step 1, 2, 3 Dropdowns -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5" for="academic-year">Step 1: Academic Year</label>
+<select class="w-full rounded-md border-outline-variant bg-surface-container-lowest dark:bg-inverse-surface text-sm font-label text-on-surface dark:text-inverse-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary/20" id="academic-year">
+<option selected="" value="2025-2026">2025-2026</option>
+<option value="2024-2025">2024-2025</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5" for="department">Step 2: Department</label>
+<select class="w-full rounded-md border-outline-variant bg-surface-container-lowest dark:bg-inverse-surface text-sm text-on-surface dark:text-inverse-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary/20" id="department">
+<option selected="" value="CSE">CSE - Computer Science &amp; Engineering</option>
+<option value="ECE">ECE - Electronics &amp; Communication</option>
+<option value="ME">ME - Mechanical Engineering</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5" for="faculty">Step 3: Faculty</label>
+<select class="w-full rounded-md border-outline-variant bg-surface-container-lowest dark:bg-inverse-surface text-sm text-on-surface dark:text-inverse-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary/20" id="faculty">
+<option selected="" value="FAC-CSE-001">Dr. Arvind Kulkarni (FAC-CSE-001) — 11 / 14 hrs</option>
+<option value="FAC-CSE-002">Prof. Meera Deshmukh (FAC-CSE-002) — 8 / 14 hrs</option>
+</select>
+</div>
+<!-- Step 4: Available Subjects Radio/Select Cards -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface dark:text-inverse-on-surface">Step 4: Available Subjects</span>
+<span class="text-xs text-on-surface-variant">Remaining capacity: <span class="font-label font-semibold text-on-surface">3 hrs</span></span>
+</div>
+<div aria-label="Available Subjects" class="space-y-2.5" role="radiogroup">
+<!-- Subject 1: Disabled (Exceeds Max) -->
+<label class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-lg border border-outline-variant/70 bg-surface-container-low/70 opacity-75 cursor-not-allowed">
+<div class="flex items-start gap-3">
+<input class="mt-1 text-secondary border-outline-variant cursor-not-allowed" disabled="" name="subject" type="radio" value="CS401"/>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label text-xs font-semibold text-on-surface">CS401</span>
+<span class="text-sm font-semibold text-on-surface">DBMS</span>
+</div>
+<div class="text-xs font-label text-on-surface-variant mt-0.5">L-T-P: 3-1-0 • 4 hrs/wk</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-error-container text-on-error-container shrink-0 self-start sm:self-center">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                  Would exceed max 14 hrs: 15/14
+                </span>
+</label>
+<!-- Subject 2: Disabled / Blocked -->
+<label class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-lg border border-outline-variant/70 bg-surface-container-low/70 opacity-75 cursor-not-allowed">
+<div class="flex items-start gap-3">
+<input class="mt-1 text-secondary border-outline-variant cursor-not-allowed" disabled="" name="subject" type="radio" value="CS302"/>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label text-xs font-semibold text-on-surface">CS302</span>
+<span class="text-sm font-semibold text-on-surface">Data Structures Lab</span>
+</div>
+<div class="text-xs font-label text-on-surface-variant mt-0.5">L-T-P: 0-0-4 • 4 hrs/wk</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-surface-container-high text-on-surface-variant shrink-0 self-start sm:self-center">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                  Blocked: Exceeds Capacity
+                </span>
+</label>
+<!-- Subject 3: Selected / Available -->
+<label class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-lg border-2 border-secondary bg-primary-fixed/25 cursor-pointer transition-colors">
+<div class="flex items-start gap-3">
+<input checked="" class="mt-1 text-secondary border-outline focus:ring-secondary" name="subject" type="radio" value="CS801/CS702"/>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label text-xs font-semibold text-on-primary-fixed">CS801/CS702</span>
+<span class="text-sm font-bold text-on-surface">Elective</span>
+</div>
+<div class="text-xs font-label text-on-surface-variant mt-0.5">L-T-P: 3-0-0 • 3 hrs/wk</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed-variant shrink-0 self-start sm:self-center">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                  Fits within capacity
+                </span>
+</label>
+</div>
+</div>
+<!-- Section Dropdown -->
+<div>
+<label class="block text-xs font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5" for="section">Section</label>
+<select class="w-full sm:w-1/2 rounded-md border-outline-variant bg-surface-container-lowest dark:bg-inverse-surface text-sm text-on-surface dark:text-inverse-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary/20" id="section">
+<option selected="" value="Section A">Section A</option>
+<option value="Section B">Section B</option>
+</select>
+</div>
+<!-- Action Footer -->
+<div class="pt-4 border-t border-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="hidden text-xs font-medium text-on-tertiary-fixed-variant bg-tertiary-fixed/60 px-3 py-2 rounded-md" id="allocation-feedback">
+              Allocation confirmed for Dr. Arvind Kulkarni (CS801/CS702 — Section A).
+            </div>
+<button class="sm:ml-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-primary-container text-on-primary hover:bg-primary transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none" id="confirm-btn" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Confirm Allocation
+            </button>
+</div>
+</section>
+<!-- Right 5-Column Sticky Live Workload Impact Panel -->
+<aside class="lg:col-span-5 lg:sticky lg:top-[84px] bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-4">
+<h2 class="text-base font-headline font-bold text-on-surface dark:text-inverse-on-surface">Live Workload Impact Panel</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-label font-medium bg-surface-container text-on-surface-variant">Real-time</span>
+</div>
+<!-- Selected Faculty Header -->
+<div class="flex items-center gap-3 p-3.5 rounded-lg bg-surface-container-low dark:bg-surface-variant/20 border border-outline-variant/50">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline font-bold text-sm shrink-0">
+              AK
+            </div>
+<div class="min-w-0">
+<div class="text-sm font-bold text-on-surface dark:text-inverse-on-surface truncate">Dr. Arvind Kulkarni</div>
+<div class="text-xs text-on-surface-variant font-label truncate">FAC-CSE-001 • Professor • CSE</div>
+</div>
+</div>
+<!-- Current Load Bar -->
+<div class="space-y-2">
+<div class="flex items-center justify-between text-xs">
+<span class="font-semibold text-on-surface-variant">Current Load</span>
+<span class="font-label font-semibold text-on-surface">11 / 14 hrs | <span class="text-on-tertiary-fixed-variant">78.6% Optimal</span></span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-container rounded-full" style="width: 78.6%"></div>
+</div>
+</div>
+<!-- Selected Subject Addition -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-primary-fixed/40 border border-primary-fixed-dim">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-secondary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-xs font-semibold text-on-primary-fixed">Selected Subject</span>
+</div>
+<span class="text-xs font-label font-bold text-secondary">+ 3 hrs (CS801/CS702 Elective)</span>
+</div>
+<!-- Projected Load Bar with Threshold Marker -->
+<div class="space-y-2">
+<div class="flex items-center justify-between text-xs">
+<span class="font-semibold text-on-surface">Projected Load</span>
+<span class="font-label font-bold text-on-surface">14 / 14 hrs | <span class="text-on-tertiary-fixed-variant">100.0% Optimal</span></span>
+</div>
+<div class="relative w-full h-3 bg-surface-container-high rounded-full overflow-visible">
+<div class="h-full bg-on-tertiary-container rounded-full transition-all duration-300" style="width: 100%"></div>
+<!-- 100% Threshold Marker -->
+<div class="absolute right-0 -top-1 w-0.5 h-5 bg-on-surface" title="100% Max Capacity Threshold"></div>
+</div>
+<div class="flex justify-between text-[11px] font-label text-on-surface-variant">
+<span>0 hrs</span>
+<span>Max Cap: 14 hrs</span>
+</div>
+</div>
+<!-- Policy Guard Alert Banner -->
+<div class="flex items-start gap-3 p-3.5 rounded-lg bg-surface-container-low border border-outline-variant">
+<svg class="w-5 h-5 text-primary-container shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+<span class="font-semibold text-on-surface">Policy Guard:</span> Allocations exceeding 100% capacity are blocked automatically
+            </p>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    const confirmBtn = document.getElementById('confirm-btn');
+    const feedback = document.getElementById('allocation-feedback');
+    const sectionSelect = document.getElementById('section');
+
+    confirmBtn.addEventListener('click', () => {
+      feedback.textContent = `Allocation confirmed for Dr. Arvind Kulkarni (CS801/CS702 — ${sectionSelect.value}).`;
+      feedback.classList.remove('hidden');
+    });
+  </script>
+</body></html>

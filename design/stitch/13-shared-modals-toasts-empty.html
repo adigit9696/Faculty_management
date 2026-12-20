@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UI Feedback &amp; Shared States — Faculty Workload Management System</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#43474e",
+            "on-tertiary": "#ffffff",
+            "surface-container": "#eceef0",
+            "on-tertiary-container": "#55b66c",
+            "on-primary": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "primary-container": "#1e3a5f",
+            "inverse-surface": "#2d3133",
+            "on-tertiary-fixed-variant": "#005323",
+            "on-primary-fixed-variant": "#2d486d",
+            "secondary-fixed": "#dbe1ff",
+            "surface-container-highest": "#e0e3e5",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f2f4f6",
+            "surface-container-high": "#e6e8ea",
+            "surface-dim": "#d8dadc",
+            "on-secondary-container": "#fefcff",
+            "background": "#f7f9fb",
+            "primary-fixed": "#d5e3ff",
+            "secondary": "#0051d5",
+            "surface-tint": "#455f87",
+            "surface-bright": "#f7f9fb",
+            "tertiary-fixed-dim": "#79db8d",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#00431b",
+            "on-primary-fixed": "#001c3b",
+            "on-tertiary-fixed": "#00210a",
+            "on-error-container": "#93000a",
+            "on-background": "#191c1e",
+            "secondary-fixed-dim": "#b4c5ff",
+            "primary": "#022448",
+            "tertiary-fixed": "#95f8a7",
+            "secondary-container": "#316bf3",
+            "tertiary": "#002b0f",
+            "on-error": "#ffffff",
+            "surface-variant": "#e0e3e5",
+            "inverse-primary": "#adc8f5",
+            "on-secondary-fixed": "#00174b",
+            "on-primary-container": "#8aa4cf",
+            "on-surface": "#191c1e",
+            "outline": "#74777f",
+            "on-secondary-fixed-variant": "#003ea8",
+            "primary-fixed-dim": "#adc8f5",
+            "outline-variant": "#c4c6cf",
+            "surface": "#f7f9fb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Fixed Left Sidebar (248px / w-64) -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-primary dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-none z-30 hidden md:block">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center shrink-0 border border-on-primary-container/30">
+<svg aria-label="Institution Crest" class="w-5 h-5 text-on-primary" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M12 3L2 8l10 5 10-5-10-5zM4 10.5v5.5c0 1.657 3.582 3 8 3s8-1.343 8-3v-5.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="min-w-0">
+<div class="text-lg font-headline font-bold text-on-primary dark:text-inverse-on-surface leading-tight truncate">Faculty Workload</div>
+<div class="text-xs font-body text-on-primary-container dark:text-on-surface-variant truncate">Admin Console</div>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav aria-label="Main Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span>Departments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Faculty</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Subjects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined">assignment_ind</span>
+<span>Allocations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span>Workload Reports</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="pt-4 border-t border-on-primary-container/20">
+<div class="px-3 py-2 rounded-lg bg-primary-container/60">
+<div class="text-xs font-label text-on-primary-container">System v2.4.0</div>
+<div class="text-xs text-on-primary/80 mt-0.5">Swiss Academic Light</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Shell Wrapper -->
+<div class="md:pl-64 min-h-screen flex flex-col">
+<!-- Sticky Top Bar (60px) -->
+<header class="sticky top-0 w-full h-[60px] bg-surface-container-lowest dark:bg-inverse-surface shadow-sm z-20 flex items-center">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed text-xs font-label font-semibold tracking-tight">
+            AY 2025-2026
+          </span>
+<span class="hidden sm:inline-block text-xs text-on-surface-variant font-medium">
+            Institutional Workload Governance
+          </span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Toggle theme" class="p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" type="button">
+<span class="material-symbols-outlined">contrast</span>
+</button>
+<div class="h-5 w-px bg-outline-variant/60"></div>
+<div class="flex items-center gap-2.5 pl-1">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold">
+              AD
+            </div>
+<div class="hidden sm:block text-left">
+<div class="text-xs font-semibold text-on-surface leading-none">Academic Dean</div>
+<div class="text-[11px] text-on-surface-variant mt-0.5 leading-none">dean@university.edu</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-6 py-7 space-y-8">
+<!-- Breadcrumb & Page Title -->
+<div class="space-y-1.5">
+<nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<a class="hover:text-on-surface transition-colors" href="#">Home</a>
+<span>/</span>
+<a class="hover:text-on-surface transition-colors" href="#">Design System</a>
+<span>/</span>
+<span class="text-on-surface font-semibold">UI Feedback &amp; Shared States</span>
+</nav>
+<div class="flex flex-wrap items-center justify-between gap-4">
+<h1 class="text-2xl font-headline font-bold text-on-surface tracking-tight">
+            UI Feedback &amp; Shared States
+          </h1>
+<span class="text-xs font-label text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-lg border border-outline-variant/60">
+            3 Reusable Component States
+          </span>
+</div>
+</div>
+<!-- Top 2-Column Grid for Modal & Toast Previews -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+<!-- 1. Delete Confirmation Modal -->
+<section class="xl:col-span-7 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-headline font-bold text-on-surface">
+              1. Delete Confirmation Modal
+            </h2>
+<span class="text-xs font-label text-on-surface-variant">Destructive Action Guard</span>
+</div>
+<!-- Contained Preview Frame with Dimmed Backdrop -->
+<div class="relative rounded-xl border border-outline-variant bg-on-background/40 p-6 sm:p-8 flex items-center justify-center min-h-[320px]">
+<!-- Modal Dialog Card -->
+<div aria-labelledby="delete-modal-title" aria-modal="true" class="w-full max-w-lg bg-surface-container-lowest rounded-xl border border-outline-variant shadow-lg overflow-hidden" role="dialog">
+<!-- Modal Header -->
+<div class="px-6 pt-5 pb-4 flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background-color: #FEF2F2; color: #B91C1C;">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="min-w-0">
+<h3 class="text-base font-headline font-bold text-on-surface leading-snug" id="delete-modal-title">
+                    Confirm Deletion — Remove Faculty Member Dr. Arvind Kulkarni (<span class="font-label text-sm">FAC-CSE-001</span>)?
+                  </h3>
+<p class="text-xs text-on-surface-variant mt-1">
+                    This action will permanently remove the faculty profile and cannot be undone.
+                  </p>
+</div>
+</div>
+<!-- Amber Warning Notice Banner -->
+<div class="px-6 pb-5">
+<div class="flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg border text-xs font-medium" style="background-color: #FFFBEB; border-color: #F59E0B; color: #92400E;">
+<svg aria-hidden="true" class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" style="color: #F59E0B;" viewbox="0 0 24 24">
+<path d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Blocked if active course allocations exist in AY 2025-2026</span>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-6 py-3.5 bg-surface-container-low border-t border-outline-variant/70 flex items-center justify-end gap-2.5">
+<button class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-xs font-semibold hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" type="button">
+                  Cancel
+                </button>
+<button class="px-4 py-2 rounded-lg text-on-error text-xs font-semibold shadow-sm hover:opacity-95 transition-opacity focus:outline-none focus:ring-2 focus:ring-secondary" style="background-color: #B91C1C;" type="button">
+                  Confirm Delete
+                </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Top-Right Stacked Toast Feedback Notifications -->
+<section class="xl:col-span-5 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-headline font-bold text-on-surface">
+              2. Toast Feedback Notifications
+            </h2>
+<span class="text-xs font-label text-on-surface-variant">Top-Right Stacked</span>
+</div>
+<!-- Contained Preview Frame -->
+<div class="relative rounded-xl border border-outline-variant bg-surface-container-low p-5 min-h-[320px] flex flex-col items-end justify-start gap-3">
+<div class="w-full text-[11px] font-label text-on-surface-variant mb-1 flex items-center justify-between">
+<span>Viewport Anchor: top-right</span>
+<span>Auto-dismiss: 5000ms</span>
+</div>
+<!-- Emerald Success Toast -->
+<div class="w-full max-w-sm rounded-lg border shadow-sm px-4 py-3 flex items-start gap-3" role="status" style="background-color: #ECFDF5; border-color: #10B981;">
+<svg aria-hidden="true" class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" style="color: #10B981;" viewbox="0 0 24 24">
+<path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-semibold text-on-surface leading-relaxed">
+                  Allocation confirmed: CS701 assigned to Dr. Arvind Kulkarni
+                </p>
+</div>
+<button aria-label="Dismiss success notification" class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest/60 transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Crimson Error Toast -->
+<div class="w-full max-w-sm rounded-lg border shadow-sm px-4 py-3 flex items-start gap-3" role="alert" style="background-color: #FEF2F2; border-color: #B91C1C;">
+<svg aria-hidden="true" class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" style="color: #B91C1C;" viewbox="0 0 24 24">
+<path d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-semibold text-on-surface leading-relaxed">
+                  Overload blocked: Projected 19/18 hrs exceeds weekly limit
+                </p>
+</div>
+<button aria-label="Dismiss error notification" class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest/60 transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- 3. Clean Empty State Card inside a Table Container -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-headline font-bold text-on-surface">
+            3. Table Empty State
+          </h2>
+<span class="text-xs font-label text-on-surface-variant">Zero-Match Filter Fallback</span>
+</div>
+<div class="w-full bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+<!-- Subtle Table Header Row -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-3 text-[11px] font-label font-semibold text-on-surface-variant tracking-wider">SUBJECT</th>
+<th class="px-6 py-3 text-[11px] font-label font-semibold text-on-surface-variant tracking-wider">DEPARTMENT</th>
+<th class="px-6 py-3 text-[11px] font-label font-semibold text-on-surface-variant tracking-wider">L-T-P / HRS</th>
+<th class="px-6 py-3 text-[11px] font-label font-semibold text-on-surface-variant tracking-wider">ASSIGNED FACULTY</th>
+<th class="px-6 py-3 text-[11px] font-label font-semibold text-on-surface-variant tracking-wider text-right">ACTIONS</th>
+</tr>
+</thead>
+</table>
+</div>
+<!-- Centered Empty State -->
+<div class="px-6 py-12 flex flex-col items-center justify-center text-center max-w-md mx-auto">
+<!-- Crisp Outline Document-Search SVG Illustration -->
+<div class="w-14 h-14 rounded-xl bg-surface-container-low border border-outline-variant/70 flex items-center justify-center text-on-surface-variant mb-4">
+<svg aria-hidden="true" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v16.5c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9zm3.75 11.625a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-base font-headline font-bold text-on-surface">
+              No allocations match your current filters
+            </h3>
+<p class="text-xs text-on-surface-variant mt-1.5 leading-relaxed">
+              Try adjusting your academic year, department, or faculty search criteria, or create a new course assignment.
+            </p>
+<div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+<button class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-xs font-semibold hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" type="button">
+                Reset Filters
+              </button>
+<button class="px-4 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-xs font-semibold shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" type="button">
+                + Assign Subject
+              </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

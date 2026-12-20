@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Academic Workload Overview — Faculty Workload Management System</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#2d3133",
+            "outline": "#74777f",
+            "on-tertiary-fixed-variant": "#005323",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#b4c5ff",
+            "on-tertiary-container": "#55b66c",
+            "inverse-primary": "#adc8f5",
+            "surface": "#f7f9fb",
+            "primary-fixed": "#d5e3ff",
+            "primary": "#022448",
+            "surface-dim": "#d8dadc",
+            "on-error": "#ffffff",
+            "outline-variant": "#c4c6cf",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#adc8f5",
+            "on-secondary-fixed-variant": "#003ea8",
+            "on-secondary-fixed": "#00174b",
+            "on-secondary-container": "#fefcff",
+            "tertiary-fixed": "#95f8a7",
+            "surface-variant": "#e0e3e5",
+            "surface-container-low": "#f2f4f6",
+            "on-surface-variant": "#43474e",
+            "on-surface": "#191c1e",
+            "inverse-on-surface": "#eff1f3",
+            "surface-container-high": "#e6e8ea",
+            "surface-container-highest": "#e0e3e5",
+            "surface-tint": "#455f87",
+            "surface-bright": "#f7f9fb",
+            "on-primary-fixed": "#001c3b",
+            "on-primary": "#ffffff",
+            "primary-container": "#1e3a5f",
+            "secondary-container": "#316bf3",
+            "background": "#f7f9fb",
+            "secondary-fixed": "#dbe1ff",
+            "tertiary": "#002b0f",
+            "tertiary-container": "#00431b",
+            "error-container": "#ffdad6",
+            "on-primary-container": "#8aa4cf",
+            "secondary": "#0051d5",
+            "surface-container": "#eceef0",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#79db8d",
+            "on-tertiary-fixed": "#00210a",
+            "on-primary-fixed-variant": "#2d486d",
+            "on-background": "#191c1e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-mono-num {
+      font-family: 'Fira Code', 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface dark:bg-inverse-surface dark:text-inverse-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Left Sidebar (Fixed 248px / w-64) -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-primary dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-none z-40 hidden lg:block">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<div aria-label="Institution Crest" class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary border border-on-primary-container/30 shrink-0">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div class="min-w-0">
+<div class="text-lg font-headline font-bold text-on-primary dark:text-inverse-on-surface leading-tight tracking-tight truncate">Faculty Workload</div>
+<div class="text-xs font-body text-on-primary-container dark:text-on-surface-variant leading-tight mt-0.5">Admin Console</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="space-y-1">
+<!-- Active: Dashboard -->
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container text-on-primary dark:text-inverse-primary font-bold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#dashboard">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#departments">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="text-sm font-medium">Departments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#faculty">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-sm font-medium">Faculty</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#subjects">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-sm font-medium">Subjects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#allocations">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span class="text-sm font-medium">Allocations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-variant hover:text-on-primary dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" href="#reports">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="text-sm font-medium">Workload Reports</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Policy Threshold Card -->
+<div class="rounded-lg bg-primary-container/80 border border-on-primary-container/25 p-3.5">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-xs font-medium text-on-primary-container">Policy Threshold</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="text-[11px] font-medium text-tertiary-fixed-dim">Active</span>
+</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="text-base font-bold font-mono-num text-on-primary">18 hrs/wk</span>
+<span class="text-[11px] text-on-primary-container">Max Standard</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Shell Wrapper -->
+<div class="lg:pl-64 min-h-screen flex flex-col">
+<!-- Sticky 60px Top Bar -->
+<header class="sticky top-0 w-full h-[60px] bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-none z-30">
+<div class="flex justify-between items-center w-full h-full px-6 max-w-7xl mx-auto">
+<!-- Left: Breadcrumb -->
+<div class="flex items-center gap-2 text-sm">
+<span class="text-on-surface-variant dark:text-surface-variant font-medium">Home</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface dark:text-inverse-on-surface font-semibold">Dashboard</span>
+</div>
+<!-- Right: AY Pill, Theme Toggle, Profile -->
+<div class="flex items-center gap-4">
+<!-- AY 2025-2026 Pill Badge -->
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-label font-semibold bg-primary-fixed text-on-primary-fixed border border-primary-fixed-dim">
+            AY 2025-2026
+          </span>
+<!-- Light / Dark Mode Toggle Switch -->
+<button aria-label="Toggle Light or Dark Mode" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container-low dark:bg-surface-variant border border-outline-variant text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary" id="theme-toggle" type="button">
+<span class="material-symbols-outlined text-base" data-icon="contrast">contrast</span>
+<span class="text-xs font-semibold" id="theme-label">Light</span>
+</button>
+<!-- Divider -->
+<div class="h-6 w-px bg-outline-variant hidden sm:block"></div>
+<!-- Academic Dean User Menu -->
+<div class="flex items-center gap-2.5">
+<div aria-label="Academic Dean" class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-xs font-bold tracking-tight">
+              AD
+            </div>
+<div class="hidden sm:block text-left leading-tight">
+<div class="text-xs font-bold text-on-surface dark:text-inverse-on-surface">Academic Dean</div>
+<div class="text-[11px] text-on-surface-variant dark:text-surface-variant">Provost Office</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-7 space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-2xl font-headline font-bold text-on-surface dark:text-inverse-on-surface tracking-tight">
+            Academic Workload Overview
+          </h1>
+<p class="text-sm text-on-surface-variant dark:text-surface-variant mt-1">
+            Real-time departmental teaching load, course coverage, and faculty utilization metrics.
+          </p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary text-sm font-semibold hover:bg-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-secondary shrink-0" id="allocate-cta" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>Allocate Subject</span>
+</button>
+</div>
+<!-- 4 KPI Cards Row -->
+<section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- KPI 1: Active Faculty -->
+<div class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg p-5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Active Faculty</span>
+<span class="material-symbols-outlined text-primary-container">groups</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="text-3xl font-bold font-mono-num text-on-surface dark:text-inverse-on-surface">11</span>
+<span class="text-xs font-medium text-on-surface-variant">4 departments</span>
+</div>
+</div>
+<!-- KPI 2: Total Subjects -->
+<div class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg p-5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Total Subjects</span>
+<span class="material-symbols-outlined text-primary-container">menu_book</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="text-3xl font-bold font-mono-num text-on-surface dark:text-inverse-on-surface">25</span>
+<span class="text-xs font-medium text-on-surface-variant">21 allocated</span>
+</div>
+</div>
+<!-- KPI 3: Avg Utilization -->
+<div class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg p-5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Avg Utilization</span>
+<span class="material-symbols-outlined text-secondary">analytics</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="text-3xl font-bold font-mono-num text-on-surface dark:text-inverse-on-surface">68.4%</span>
+<span class="text-xs font-medium text-on-surface-variant">Target: 70-100%</span>
+</div>
+</div>
+<!-- KPI 4: Overloaded Faculty -->
+<div class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg p-5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Overloaded Faculty</span>
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<div class="mt-3 flex items-baseline justify-between gap-2">
+<span class="text-3xl font-bold font-mono-num text-error">1</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-error-container text-on-error-container">
+              &gt;100% Load
+            </span>
+</div>
+</div>
+</section>
+<!-- Main 12-Column Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left 7 Columns: Department Workload Distribution -->
+<div class="lg:col-span-7 bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg p-5 flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+<div>
+<h2 class="text-base font-headline font-bold text-on-surface dark:text-inverse-on-surface">Department Workload Distribution</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Faculty headcount by utilization band across academic departments</p>
+</div>
+<!-- Legend -->
+<div class="flex flex-wrap items-center gap-3 text-xs font-medium">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span>
+<span class="text-on-surface-variant">Under-loaded (&lt;70%)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-on-tertiary-fixed-variant"></span>
+<span class="text-on-surface-variant">Optimal (70-100%)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-error"></span>
+<span class="text-on-surface-variant">Overloaded (&gt;100%)</span>
+</div>
+</div>
+</div>
+<!-- Grouped Bar Chart -->
+<div class="relative h-64 flex flex-col justify-end pt-4 pb-8 pl-8 pr-2">
+<!-- Y-Axis Gridlines -->
+<div class="absolute inset-0 left-8 bottom-8 flex flex-col justify-between pointer-events-none">
+<div class="border-b border-dashed border-outline-variant/70 w-full relative">
+<span class="absolute -left-7 -top-2 text-[11px] font-mono-num text-on-surface-variant">4</span>
+</div>
+<div class="border-b border-dashed border-outline-variant/70 w-full relative">
+<span class="absolute -left-7 -top-2 text-[11px] font-mono-num text-on-surface-variant">3</span>
+</div>
+<div class="border-b border-dashed border-outline-variant/70 w-full relative">
+<span class="absolute -left-7 -top-2 text-[11px] font-mono-num text-on-surface-variant">2</span>
+</div>
+<div class="border-b border-dashed border-outline-variant/70 w-full relative">
+<span class="absolute -left-7 -top-2 text-[11px] font-mono-num text-on-surface-variant">1</span>
+</div>
+<div class="border-b border-outline-variant w-full relative">
+<span class="absolute -left-7 -top-2 text-[11px] font-mono-num text-on-surface-variant">0</span>
+</div>
+</div>
+<!-- Bars Container -->
+<div class="relative z-10 grid grid-cols-4 gap-4 h-full items-end">
+<!-- CSE -->
+<div class="flex flex-col items-center h-full justify-end">
+<div class="flex items-end gap-1.5 h-full">
+<div class="w-5 bg-secondary rounded-t-sm transition-all" style="height: 25%;" title="CSE Under-loaded: 1"></div>
+<div class="w-5 bg-on-tertiary-fixed-variant rounded-t-sm transition-all" style="height: 50%;" title="CSE Optimal: 2"></div>
+<div class="w-5 bg-error rounded-t-sm transition-all" style="height: 25%;" title="CSE Overloaded: 1"></div>
+</div>
+<span class="absolute -bottom-6 text-xs font-mono-num font-semibold text-on-surface">CSE</span>
+</div>
+<!-- ECE -->
+<div class="flex flex-col items-center h-full justify-end">
+<div class="flex items-end gap-1.5 h-full">
+<div class="w-5 bg-secondary rounded-t-sm transition-all" style="height: 25%;" title="ECE Under-loaded: 1"></div>
+<div class="w-5 bg-on-tertiary-fixed-variant rounded-t-sm transition-all" style="height: 50%;" title="ECE Optimal: 2"></div>
+<div class="w-5 bg-error rounded-t-sm transition-all" style="height: 0%;" title="ECE Overloaded: 0"></div>
+</div>
+<span class="absolute -bottom-6 text-xs font-mono-num font-semibold text-on-surface">ECE</span>
+</div>
+<!-- ME -->
+<div class="flex flex-col items-center h-full justify-end">
+<div class="flex items-end gap-1.5 h-full">
+<div class="w-5 bg-secondary rounded-t-sm transition-all" style="height: 50%;" title="ME Under-loaded: 2"></div>
+<div class="w-5 bg-on-tertiary-fixed-variant rounded-t-sm transition-all" style="height: 25%;" title="ME Optimal: 1"></div>
+<div class="w-5 bg-error rounded-t-sm transition-all" style="height: 0%;" title="ME Overloaded: 0"></div>
+</div>
+<span class="absolute -bottom-6 text-xs font-mono-num font-semibold text-on-surface">ME</span>
+</div>
+<!-- MATH -->
+<div class="flex flex-col items-center h-full justify-end">
+<div class="flex items-end gap-1.5 h-full">
+<div class="w-5 bg-secondary rounded-t-sm transition-all" style="height: 25%;" title="MATH Under-loaded: 1"></div>
+<div class="w-5 bg-on-tertiary-fixed-variant rounded-t-sm transition-all" style="height: 25%;" title="MATH Optimal: 1"></div>
+<div class="w-5 bg-error rounded-t-sm transition-all" style="height: 0%;" title="MATH Overloaded: 0"></div>
+</div>
+<span class="absolute -bottom-6 text-xs font-mono-num font-semibold text-on-surface">MATH</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right 5 Columns: Unallocated Subjects Queue -->
+<div class="lg:col-span-5 bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg p-5 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-base font-headline font-bold text-on-surface dark:text-inverse-on-surface">Unallocated Subjects</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">4 courses awaiting faculty assignment</p>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono-num font-semibold bg-surface-container text-on-surface-variant">
+              4 Pending
+            </span>
+</div>
+<div class="divide-y divide-outline-variant/60 flex-1">
+<!-- Subject 1 -->
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono-num font-semibold px-1.5 py-0.5 rounded bg-surface-container-low text-primary-container border border-outline-variant">CS402</span>
+<span class="text-sm font-semibold text-on-surface truncate">Distributed Systems</span>
+</div>
+<div class="text-xs font-mono-num text-on-surface-variant mt-1">L-T-P: 3-1-0 · 4 hrs/wk</div>
+</div>
+<button class="assign-btn text-xs font-semibold text-secondary hover:text-on-secondary-fixed-variant hover:underline focus:outline-none focus:ring-2 focus:ring-secondary rounded px-2 py-1 shrink-0" type="button">
+                Assign
+              </button>
+</div>
+<!-- Subject 2 -->
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono-num font-semibold px-1.5 py-0.5 rounded bg-surface-container-low text-primary-container border border-outline-variant">CS318</span>
+<span class="text-sm font-semibold text-on-surface truncate">Compiler Design Lab</span>
+</div>
+<div class="text-xs font-mono-num text-on-surface-variant mt-1">L-T-P: 3-0-2 · 5 hrs/wk</div>
+</div>
+<button class="assign-btn text-xs font-semibold text-secondary hover:text-on-secondary-fixed-variant hover:underline focus:outline-none focus:ring-2 focus:ring-secondary rounded px-2 py-1 shrink-0" type="button">
+                Assign
+              </button>
+</div>
+<!-- Subject 3 -->
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono-num font-semibold px-1.5 py-0.5 rounded bg-surface-container-low text-primary-container border border-outline-variant">ME305</span>
+<span class="text-sm font-semibold text-on-surface truncate">Applied Thermodynamics</span>
+</div>
+<div class="text-xs font-mono-num text-on-surface-variant mt-1">L-T-P: 3-1-0 · 4 hrs/wk</div>
+</div>
+<button class="assign-btn text-xs font-semibold text-secondary hover:text-on-secondary-fixed-variant hover:underline focus:outline-none focus:ring-2 focus:ring-secondary rounded px-2 py-1 shrink-0" type="button">
+                Assign
+              </button>
+</div>
+<!-- Subject 4 -->
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono-num font-semibold px-1.5 py-0.5 rounded bg-surface-container-low text-primary-container border border-outline-variant">MA204</span>
+<span class="text-sm font-semibold text-on-surface truncate">Numerical Methods</span>
+</div>
+<div class="text-xs font-mono-num text-on-surface-variant mt-1">L-T-P: 3-1-0 · 4 hrs/wk</div>
+</div>
+<button class="assign-btn text-xs font-semibold text-secondary hover:text-on-secondary-fixed-variant hover:underline focus:outline-none focus:ring-2 focus:ring-secondary rounded px-2 py-1 shrink-0" type="button">
+                Assign
+              </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Full-Width Card: Top 5 Loaded Faculty Table -->
+<section class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg overflow-hidden">
+<div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between">
+<div>
+<h2 class="text-base font-headline font-bold text-on-surface dark:text-inverse-on-surface">Top 5 Loaded Faculty</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Weekly teaching load against institutional 18 hrs/wk policy threshold</p>
+</div>
+<a class="text-xs font-semibold text-secondary hover:underline focus:outline-none focus:ring-2 focus:ring-secondary rounded px-2 py-1" href="#faculty">
+            View All Faculty
+          </a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low dark:bg-surface-variant border-b border-outline-variant text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider">
+<th class="py-3 px-5">Employee Code</th>
+<th class="py-3 px-4">Name</th>
+<th class="py-3 px-4">Department</th>
+<th class="py-3 px-4">L/T/P Hours</th>
+<th class="py-3 px-4">Weekly Total vs Max Hours</th>
+<th class="py-3 px-4">Utilization</th>
+<th class="py-3 px-5 text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60 text-sm">
+<!-- Row 1: Overloaded -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-5 font-mono-num text-xs font-semibold text-on-surface-variant">FAC-1042</td>
+<td class="py-3.5 px-4 font-semibold text-on-surface">Dr. Arvind Krishnan</td>
+<td class="py-3.5 px-4 text-on-surface-variant">CSE</td>
+<td class="py-3.5 px-4 font-mono-num text-xs text-on-surface-variant">12 / 4 / 4</td>
+<td class="py-3.5 px-4 font-mono-num font-semibold text-on-surface">20 / 18 hrs</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 100%;"></div>
+</div>
+<span class="font-mono-num text-xs font-bold text-error">111.1%</span>
+</div>
+</td>
+<td class="py-3.5 px-5 text-right">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-error-container text-on-error-container">
+                    Overloaded &gt;100%
+                  </span>
+</td>
+</tr>
+<!-- Row 2: Optimal -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-5 font-mono-num text-xs font-semibold text-on-surface-variant">FAC-1018</td>
+<td class="py-3.5 px-4 font-semibold text-on-surface">Prof. Meera Nair</td>
+<td class="py-3.5 px-4 text-on-surface-variant">ECE</td>
+<td class="py-3.5 px-4 font-mono-num text-xs text-on-surface-variant">10 / 3 / 4</td>
+<td class="py-3.5 px-4 font-mono-num font-semibold text-on-surface">17 / 18 hrs</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-fixed-variant rounded-full" style="width: 94.4%;"></div>
+</div>
+<span class="font-mono-num text-xs font-bold text-on-tertiary-fixed-variant">94.4%</span>
+</div>
+</td>
+<td class="py-3.5 px-5 text-right">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed-variant">
+                    Optimal 70-100%
+                  </span>
+</td>
+</tr>
+<!-- Row 3: Optimal -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-5 font-mono-num text-xs font-semibold text-on-surface-variant">FAC-1025</td>
+<td class="py-3.5 px-4 font-semibold text-on-surface">Dr. Rajeshwar Rao</td>
+<td class="py-3.5 px-4 text-on-surface-variant">CSE</td>
+<td class="py-3.5 px-4 font-mono-num text-xs text-on-surface-variant">9 / 3 / 4</td>
+<td class="py-3.5 px-4 font-mono-num font-semibold text-on-surface">16 / 18 hrs</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-fixed-variant rounded-full" style="width: 88.9%;"></div>
+</div>
+<span class="font-mono-num text-xs font-bold text-on-tertiary-fixed-variant">88.9%</span>
+</div>
+</td>
+<td class="py-3.5 px-5 text-right">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed-variant">
+                    Optimal 70-100%
+                  </span>
+</td>
+</tr>
+<!-- Row 4: Optimal -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-5 font-mono-num text-xs font-semibold text-on-surface-variant">FAC-1031</td>
+<td class="py-3.5 px-4 font-semibold text-on-surface">Dr. Sunita Deshmukh</td>
+<td class="py-3.5 px-4 text-on-surface-variant">MATH</td>
+<td class="py-3.5 px-4 font-mono-num text-xs text-on-surface-variant">10 / 4 / 0</td>
+<td class="py-3.5 px-4 font-mono-num font-semibold text-on-surface">14 / 18 hrs</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-fixed-variant rounded-full" style="width: 77.8%;"></div>
+</div>
+<span class="font-mono-num text-xs font-bold text-on-tertiary-fixed-variant">77.8%</span>
+</div>
+</td>
+<td class="py-3.5 px-5 text-right">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed-variant">
+                    Optimal 70-100%
+                  </span>
+</td>
+</tr>
+<!-- Row 5: Under-loaded -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-5 font-mono-num text-xs font-semibold text-on-surface-variant">FAC-1054</td>
+<td class="py-3.5 px-4 font-semibold text-on-surface">Prof. Vikramaditya Sen</td>
+<td class="py-3.5 px-4 text-on-surface-variant">ME</td>
+<td class="py-3.5 px-4 font-mono-num text-xs text-on-surface-variant">6 / 2 / 2</td>
+<td class="py-3.5 px-4 font-mono-num font-semibold text-on-surface">10 / 18 hrs</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 55.6%;"></div>
+</div>
+<span class="font-mono-num text-xs font-bold text-secondary">55.6%</span>
+</div>
+</td>
+<td class="py-3.5 px-5 text-right">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed-variant">
+                    Under-loaded &lt;70%
+                  </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<!-- Lightweight Interaction Script -->
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
+    const htmlEl = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      themeLabel.textContent = isDark ? 'Dark' : 'Light';
+    });
+  </script>
+</body></html>
